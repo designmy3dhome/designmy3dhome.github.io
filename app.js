@@ -42,6 +42,9 @@ $('#form').addEventListener('input', () => { $('#err').textContent = ''; links()
 $('#fh').addEventListener('change', () => { links(); rebuilt = 0; });
 $('#form').addEventListener('submit', e => { e.preventDefault(); $('#send').click(); });
 $('#send').addEventListener('click', e => { links(); if (!val('fn')) { e.preventDefault(); $('#err').textContent = lang === 'te' ? 'మీ పేరు రాయండి.' : 'Please write your name.'; $('#fn').focus(); } });
+/* a finger that was only scrolling must never open WhatsApp */
+let scrolled = 0; addEventListener('scroll', () => { scrolled = performance.now(); }, { passive: true });
+addEventListener('click', e => { if (e.detail && performance.now() - scrolled < 350 && e.target.closest('a.wa')) { e.preventDefault(); e.stopPropagation(); } }, true);
 $('#lang').addEventListener('click', () => { setLang(lang === 'te' ? 'en' : 'te'); store('d3-lang', lang); });
 
 /* ---- chapters: each one is its own screen of 3D that scrolls away before the next arrives ---- */
