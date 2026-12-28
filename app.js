@@ -17,9 +17,11 @@ const TE = {
   word: 'Design My 3D Home', ftx: 'చూడండి. మార్చుకోండి. ఆ తర్వాత కట్టండి.', up: 'మళ్ళీ పైకి',
   cb: 'అన్ని ఇళ్ళు', sv: 'ప్లాన్ సేవ్ చేయండి', lv: 'ఫ్లోర్', rf: 'పైకప్పు తీయండి', v2: '3D ఇల్లు', v3: 'లోపల నడవండి', v5: 'వీధి', mr: 'గదులు', mw: 'గోడలు', mf: 'టైల్స్',
   l0: 'గ్రౌండ్', l1: '1వ ఫ్లోర్', l2: '2వ ఫ్లోర్', tp1: 'నడవడానికి గుండ్రటి బటన్ జరపండి. చుట్టూ చూడటానికి స్క్రీన్ మీద లాగండి.', tp2: 'నడవడానికి బాణం కీలు. చుట్టూ చూడటానికి లాగండి.',
-  'Living': 'హాల్', 'Hall': 'హాల్', 'Dining': 'డైనింగ్', 'Kitchen': 'వంటగది', 'Bedroom': 'బెడ్‌రూమ్', 'Bedroom 2': 'బెడ్‌రూమ్ 2', 'Bedroom 3': 'బెడ్‌రూమ్ 3', 'Bedroom 4': 'బెడ్‌రూమ్ 4', 'Bedroom 5': 'బెడ్‌రూమ్ 5', 'Bedroom 6': 'బెడ్‌రూమ్ 6', 'Lounge': 'లాంజ్', 'Study': 'స్టడీ', 'Family hall': 'ఫ్యామిలీ హాల్', 'Balcony': 'బాల్కనీ', 'Car porch': 'కార్ పోర్చ్', 'Sit-out': 'వరండా', y1: 'మీ ఇల్లు', yn: '# గారి ఇల్లు'
+  'Living': 'హాల్', 'Hall': 'హాల్', 'Dining': 'డైనింగ్', 'Kitchen': 'వంటగది', 'Bedroom': 'బెడ్‌రూమ్', 'Bedroom 2': 'బెడ్‌రూమ్ 2', 'Bedroom 3': 'బెడ్‌రూమ్ 3', 'Bedroom 4': 'బెడ్‌రూమ్ 4', 'Bedroom 5': 'బెడ్‌రూమ్ 5', 'Bedroom 6': 'బెడ్‌రూమ్ 6', 'Lounge': 'లాంజ్', 'Study': 'స్టడీ', 'Family hall': 'ఫ్యామిలీ హాల్', 'Balcony': 'బాల్కనీ', 'Car porch': 'కార్ పోర్చ్', 'Sit-out': 'వరండా', y1: 'మీ ఇల్లు', yn: '# గారి ఇల్లు',
+  sn: 'ఎండ', fc: 'ముఖం', d1: 'తూర్పు', d2: 'పడమర', d3: 'ఉత్తరం', d4: 'దక్షిణం', ml: 'వెలుతురు', want: 'నాకు ఇలాంటి ఇల్లు కావాలి', tour: 'ఇల్లంతా చూపించు', halt: 'ఆపండి', copied: 'లింక్ కాపీ అయింది', picks: 'మీరు ఎంచుకున్నవి మెసేజ్‌లో వెళ్తాయి: ', facing: '# ముఖం', seeit: 'నేను మార్చిన ఇల్లు చూడండి:',
+  Peacock: 'నెమలి రంగు', Turmeric: 'పసుపు', Brick: 'ఇటుక రంగు', Sky: 'ఆకాశ నీలం', White: 'తెలుపు', Leaf: 'ఆకుపచ్చ', Sandal: 'గంధం రంగు', Sage: 'లేత ఆకుపచ్చ', Peach: 'పీచ్', 'Blue grey': 'నీలి బూడిద'
 };
-const EN = { l0: 'Ground', l1: 'First', l2: 'Second', tp1: 'Push the round button to walk. Drag the view to look around.', tp2: 'Arrow keys to walk. Drag to look around.', y1: 'Your home', yn: "#'s home" };
+const EN = { l0: 'Ground', l1: 'First', l2: 'Second', tp1: 'Push the round button to walk. Drag the view to look around.', tp2: 'Arrow keys to walk. Drag to look around.', y1: 'Your home', yn: "#'s home", tour: 'Play the tour', halt: 'Stop', copied: 'Link copied', picks: 'Your choices go with the message: ', facing: '# facing', seeit: 'See the home I changed:' };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement, body = document.body;
 $$('[data-t]').forEach(e => EN[e.dataset.t] = e.innerHTML.replace(/<br>/g, '|'));
 let lang = 'en', H = null; const tr = k => (lang === 'te' ? TE : EN)[k] ?? k;
@@ -28,7 +30,7 @@ function put(e) {
   const t = tr(e.dataset.t); if (!e.classList.contains('bk')) { e.textContent = t.replace(/\|/g, ' '); return; }
   e.textContent = ''; e.classList.toggle('num', /^₹/.test(t)); t.split('|').forEach((l, i) => { const a = document.createElement('span'), b = document.createElement('span'); a.className = 'ln'; a.style.setProperty('--i', i); b.textContent = l; a.append(b, ' '); e.append(a); });
 }
-function setLang(l) { lang = l; root.lang = l; $$('[data-t]').forEach(put); const b = $('#lang'); b.textContent = l === 'te' ? 'English' : 'తెలుగు'; b.lang = l === 'te' ? 'en' : 'te'; b.setAttribute('aria-label', l === 'te' ? 'Switch to English' : 'Switch to Telugu'); $('#err').textContent = ''; links(); words(); fit(); if (cl) names(); }
+function setLang(l) { lang = l; root.lang = l; $$('[data-t]').forEach(put); const b = $('#lang'); b.textContent = l === 'te' ? 'English' : 'తెలుగు'; b.lang = l === 'te' ? 'en' : 'te'; b.setAttribute('aria-label', l === 'te' ? 'Switch to English' : 'Switch to Telugu'); $('#err').textContent = ''; links(); words(); fit(); hours(); if (cl) names(); }
 
 /* ---- WhatsApp ---- */
 const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, val = i => $('#' + i).value.trim();
@@ -36,10 +38,10 @@ function links() {
   const te = lang === 'te', hi = te ? 'నమస్తే, నా 2D ప్లాన్‌ని 3D ఇల్లుగా చూడాలనుకుంటున్నాను.' : 'Hello, I want to see my 2D plan as a 3D home.';
   $$('a.wa').forEach(a => a.href = wa(a.dataset.plan ? `${hi}\n${te ? 'ప్యాకేజీ' : 'Package'}: ${a.dataset.plan}` : hi));
   const L = te ? ['పేరు', 'ఊరు', 'కడుతున్నది', 'వివరాలు'] : ['Name', 'Town', 'Building', 'Notes'];
-  $('#send').href = wa([hi, '', ...[[L[0], val('fn')], [L[1], val('ft')], [L[2], $('#fh').selectedOptions[0].textContent], [L[3], val('fm')]].filter(r => r[1]).map(r => r.join(': '))].join('\n'));
+  $('#send').href = wa([hi, '', ...[[L[0], val('fn')], [L[1], val('ft')], [L[2], $('#fh').selectedOptions[0].textContent], [L[3], val('fm')], [te ? 'నచ్చినవి' : 'My choices', picks()]].filter(r => r[1]).map(r => r.join(': '))].join('\n')); $('#picks').hidden = !picks(); $('#picks').textContent = tr('picks') + picks();
 }
 $('#form').addEventListener('input', () => { $('#err').textContent = ''; links(); words(); });
-$('#fh').addEventListener('change', () => { links(); rebuilt = 0; });
+let kind = 0; $('#fh').addEventListener('change', () => { kind = 1; links(); rebuilt = 0; });
 $('#form').addEventListener('submit', e => { e.preventDefault(); $('#send').click(); });
 $('#send').addEventListener('click', e => { links(); if (!val('fn')) { e.preventDefault(); $('#err').textContent = lang === 'te' ? 'మీ పేరు రాయండి.' : 'Please write your name.'; $('#fn').focus(); } });
 /* a finger that was only scrolling must never open WhatsApp */
@@ -48,7 +50,8 @@ addEventListener('click', e => { if (e.detail && performance.now() - scrolled < 
 $('#lang').addEventListener('click', () => { setLang(lang === 'te' ? 'en' : 'te'); store('d3-lang', lang); });
 
 /* ---- chapters: each one is its own screen of 3D that scrolls away before the next arrives ---- */
-const { clamp, mix, ease, HOMES = {} } = window.Home3D || { clamp: x => x, mix: x => x, ease: x => x };
+const { clamp, mix, ease, ft, HOMES = {} } = window.Home3D || { clamp: x => x, mix: x => x, ease: x => x };
+const sun = { on: 0, hour: 10, now: 10, face: 'east', told: 0 }; let shown = null;
 const tall = () => innerWidth <= innerHeight;
 const BASE = { plan: 1, rise: 1, up: 1, furn: 1, paint: 1, street: 0, night: 0, door: 0, inside: 0, ox: 0, oy: 0, my: 0, far: 1.75, yaw: 0, tilt: 0, zoom: 0, fov: 30, bs: 0, bc: 0, bg: 0, sw: 0, brick: 0, bh: 0, mv: 0, bk: 0, pt: 0, ph: 0, lg: 0, lr: 0, row: 0 };
 const st = o => { const { p, ...q } = o, s = { ...BASE, ...q, ...(p && tall() ? p : {}) }; /* p: what changes on a phone */ s.day = o.day ?? ease((s.paint - .1) / .7); return s; };
@@ -162,27 +165,27 @@ function look(c, y) {
 function reveal(c, y) { const o = { contact: c.n === 'contact' ? 1 : 0 }; for (const [id] of WORDS) { const s = c.steps.find(x => x.n === id); if (!s) continue; const q = (y - s.top) / s.h; o[id] = id === 'walk' ? Math.min(clamp((q + .05) / .06), clamp((.22 - q) / .03)) : id === 'inside' ? clamp((q + .1) / .2) : id === 'street' ? clamp((.4 - q) / .1) : Math.min(clamp((q + .06) / .24), clamp((.96 - q) / .12)); } return o; }
 
 /* ---- drawing. One 3D canvas moves into the chapter on screen; while two chapters are visible the old one keeps a still picture ---- */
-let ht = calm ? 12 : 0, playing = !calm, night = 0, nightTo = 0, pos = scrollY, act = null, shotOf = null, sec = '', prev = '', slow = 0, frames = 0, wig = 0, busy = false;
+let ht = calm ? 12 : 0, playing = !calm, pos = scrollY, act = null, shotOf = null, sec = '', prev = '', slow = 0, frames = 0, wig = 0, busy = false;
 const V = { yaw: 0, tilt: 0, zoom: 0 }, VT = { yaw: 0, tilt: 0, zoom: 0 }, still = () => { Object.assign(V, { yaw: 0, tilt: 0, zoom: 0 }); Object.assign(VT, V); };
 function draw(c, s, pin, bg, force) {
   if (gl.parentNode !== pin) { bg.after(gl); pin.querySelector('.bks').after(gl); measure(); force = 1; }
-  const key = JSON.stringify(s); if (!force && key === prev && !H.needs()) return false; prev = key; const r = H.render({ ...s, ...c?.cfg }), b = c?.cfg.base || [29, 63, 216];
+  const key = JSON.stringify(s); if (!force && key === prev && !H.needs()) return false; prev = key; const r = H.render(shown = { ...s, ...c?.cfg }), b = c?.cfg.base || [29, 63, 216];
   const k = r.sky || `rgb(${b})`; if (bg._k !== k) bg.style.background = bg._k = k; const day = c?.day || r.day > .45 && s.night < .5; if (c) c.lit = day; pin.classList.toggle('day', !!day); return true;
 }
 function full(c, y) {
-  const s = stateAt(c, y); s.tx = reveal(c, y); if (c.n === 'street') s.night = night; s.yaw += V.yaw; s.tilt += V.tilt; s.zoom += V.zoom;
+  const s = stateAt(c, y); s.tx = reveal(c, y); if (c.n === 'street') shine(s); s.yaw += V.yaw; s.tilt += V.tilt; s.zoom += V.zoom;
   if (c.n === 'before') s.mv = 1.4 * mvv() * clamp((y - c.steps[1].top) / (P * .1) + .3); return s;
 }
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (document.hidden) return;
   const go1 = (o, t, k, r) => { o += (t - o) * (1 - Math.exp(-dt * r)); return Math.abs(t - o) < k ? t : o; };
-  night = go1(night, nightTo, .004, 4); for (const k in V) V[k] = go1(V[k], VT[k], .0006, 8); if (rebuilt < 1) rebuilt = Math.min(1, rebuilt + dt / 2.4);
+  sun.now = go1(sun.now, sun.hour, .004, 7); for (const k in V) V[k] = go1(V[k], VT[k], .0006, 8); if (rebuilt < 1) rebuilt = Math.min(1, rebuilt + dt / 2.4);
   if (cl) { if (H) { const s = client(dt); if (draw(null, s, $('#client'), $('#client .bg'))) pace(dt); } return; }
-  const y = scrollY; let i = 0; while (i < chs.length - 1 && chs[i + 1].top <= y) i++; const C = chs[i], zone = y > C.end + 1 && i < chs.length - 1, A = zone ? chs[i + 1] : C;
+  const y = scrollY; far(y); let i = 0; while (i < chs.length - 1 && chs[i + 1].top <= y) i++; const C = chs[i], zone = y > C.end + 1 && i < chs.length - 1, A = zone ? chs[i + 1] : C;
   if (zone && H && shotOf !== C) { look(C, C.end); draw(C, full(C, C.end), C.pin, C.bg, 1); H.shot(shot); C.pin.querySelector('.bks').after(shot); shotOf = C; return; } else if (!zone) shotOf = null;
   if (A !== act) { act = A; pos = y; tapped = 0; }
   pos = clamp((pos + (y - pos) * (1 - Math.exp(-dt * 8)) - A.top) / Math.max(1, A.end - A.top)) * (A.end - A.top) + A.top; if (Math.abs(y - pos) < .3) pos = y;
-  const S = look(A, pos); if (S.n !== sec) { sec = S.n; if (zone) still(); else Object.assign(VT, { yaw: 0, tilt: 0, zoom: 0 }); cyc = 1.6; if (sec !== 'street') { nightTo = 0; if (zone) night = 0; mark2('time', '0'); } sync(); }
+  const S = look(A, pos); if (S.n !== sec) { sec = S.n; if (zone) still(); else Object.assign(VT, { yaw: 0, tilt: 0, zoom: 0 }); cyc = 1.6;  sync(); }
   const nav = zone && y + 40 > C.top + C.e.offsetHeight ? A : zone ? C : A; $('#nav').classList.toggle('day', !!(nav.lit ?? nav.day)); $('#nav').classList.toggle('ong', nav.n === 'elev'); if (!H) return;
   if (!zone) { if (sec === 'hero') { if (playing) ht = (ht + dt) % HT; reel(); } demo(dt); }
   if (draw(A, full(A, pos), A.pin, A.bg)) pace(dt);
@@ -204,10 +207,10 @@ const WALL = [['#1f6f68', 'Peacock'], ['#e0a02c', 'Turmeric'], ['#b4553f', 'Bric
 let cl = null, tapped = 0, cyc = 0; const curId = () => cl ? cl.id : sec.startsWith('h-') ? sec.slice(2) : 'duplex', cur = () => H?.home(curId());
 const mark = (box, f) => [...box.children].forEach(x => x.setAttribute('aria-pressed', !!f(x))), mark2 = (k, v) => $$(`[data-k=${k}]`).forEach(b => mark(b, x => (x.dataset.v ?? x.dataset.c) === v));
 const sync = () => { const p = cur()?.pick; if (p) { mark2('wall', p.wall); mark2('out', p.out); mark2('floor', p.floor); mark2('style', p.style); } };
-const ACT = { wall: v => cur().wall(v), out: v => cur().outside(v), floor: v => cur().floor(v), style: v => cur().style(v), time: v => { nightTo = +v; mark2('time', v); } };
+const ACT = { wall: v => cur().wall(v), out: v => cur().outside(v), floor: v => cur().floor(v), style: v => cur().style(v), face: v => { sun.face = v; sun.on = 1; sun.told = 1; mark2('face', v); } };
 function choose(k, v) { if (!H) return; ACT[k](v); sync(); H.dirty(); }
 for (const [k, L] of [['wall', WALL], ['out', OUT]]) $$(`[data-k=${k}]`).forEach(box => L.forEach(([c, n]) => { const b = document.createElement('button'); b.style.background = c; b.ariaLabel = b.title = n; b.dataset.c = c; box.append(b); }));
-$$('[data-k]').forEach(box => box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tapped = 1; choose(box.dataset.k, b.dataset.v ?? b.dataset.c); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }));
+$$('[data-k]').forEach(box => box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; tapped = 1; note(box.dataset.k); choose(box.dataset.k, b.dataset.v ?? b.dataset.c); links(); navigator.vibrate?.(8); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); }));
 /* until someone taps, the choices change on their own so the visitor sees what can change */
 function demo(dt) {
   if (calm || window.D3_TEST) return; if (act.n === 'before' && !held) { wig += dt * 1.5; $('#mv').value = mvv() * 140; }
@@ -235,7 +238,7 @@ const SLUG = { 'vihaan-villa': 'duplex', 'lakshmi-nivasam': 'single', 'anvika-he
 const btn = (v, t) => { const b = document.createElement('button'); b.dataset.v = v; b.textContent = t; return b; };
 const seg = (id, f) => { const box = $(id); box.onclick = e => { const b = e.target.closest('button'); if (b) { mark(box, x => x === b); f(b.dataset.v); } }; };
 function names() {
-  document.title = cl ? `${tr(NAME[cl.id])}, Design My 3D Home` : 'Design My 3D Home'; if (!cl) return; const d = HOMES[cl.id]; $('#cname').textContent = tr(NAME[cl.id]);
+  document.title = cl ? `${tr(NAME[cl.id])}, Design My 3D Home` : 'Design My 3D Home'; if (!cl) return; const d = HOMES[cl.id]; $('#cname').textContent = tr(NAME[cl.id]); spot = ''; label();
   $('#plv').replaceChildren(...[0, ...d.levels.map((_, i) => i + 1)].map(l => btn(l, tr('l' + l)))); $('.lv').hidden = !d.n; mark($('#plv'), x => +x.dataset.v === cl.lv);
   $('#croom').replaceChildren(...[d, ...d.levels].flatMap((v, l) => v.rooms.map((r, i) => [r, l, i])).filter(([r]) => !/Bath|Pooja/.test(r[0])).map(([r, l, i]) => btn(l + ',' + i, tr(r[0])))); tip();
 }
@@ -253,6 +256,7 @@ function build(t) { // the 2D plan becomes the home
 let W = null; const HIGH = 1.62, held_ = new Set(), stick = [0, 0];
 function enter(id) { const w = H.walker(id), d = HOMES[id], m = d.walls.flatMap(q => q[4].filter(o => o[4] === 'main').map(o => [o[0], q[1]]))[0]; W = { w, x: m[0], z: m[1] + 1.75, y: 0, a: 0, p: 0, e: 0 }; W.e = W.y; $('#tip').classList.remove('off'); W.fresh = 1; miniMap(0); }
 function room(l, i) { const d = HOMES[cl.id], r = (l ? d.levels[l - 1] : d).rooms[i], [, x0, x1, z0, z1] = r, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2; let b = null, bd = -1; /* stand in the free corner that sees the most of the room */
+  { const V = (l ? d.levels[l - 1] : d).views, v = V?.[r[0] === 'Hall' ? 'living' : r[0].toLowerCase().replace(' ', '')]; if (v) { const [[ex, , ez], [ax, , az]] = v, n = W.w.near(ex, ez, l); if (n.x > x0 && n.x < x1 && n.z > z0 && n.z < z1) return warp(n, Math.atan2(ax - n.x, -(az - n.z))); } } // a spot chosen by hand, when there is one
   for (const x of [x0 + .45, x1 - .45, cx]) for (const z of [z0 + .45, z1 - .45, cz]) { const n = W.w.near(x, z, l); if (n.x < x0 || n.x > x1 || n.z < z0 || n.z > z1) continue; const q = Math.hypot(n.x - cx, n.z - cz); if (q > bd) { bd = q; b = n; } }
   b ||= W.w.near(cx, cz, l); warp(b, Math.atan2(cx - b.x + (bd < .3 ? 1 : 0), -(cz - b.z))); }
 let warpT = 0; function warp(b, a) { $('#veil').style.opacity = 1; clearTimeout(warpT); warpT = setTimeout(() => { Object.assign(W, b); W.e = W.y; if (a !== undefined) { W.a = a; W.p = -.12; } $('#veil').style.opacity = 0; }, window.D3_TEST ? 0 : 240); }
@@ -262,6 +266,7 @@ function step(dt) {
   if (m > .05) { const v = 2.3 * dt * Math.min(1, m) / m; f *= v; r *= v; const c = Math.cos(W.a), s = Math.sin(W.a); W.w.move(W, f * s + r * c, -f * c + r * s); if (W.fresh) { W.fresh = 0; $('#tip').classList.add('off'); } }
   W.e += (W.y - W.e) * (1 - Math.exp(-dt * 11)); if (Math.abs(W.y - W.e) < .002) W.e = W.y; const l = W.w.lev(W.y); if (l !== mapL) miniMap(l);
   const i = $('#mini i').style; i.left = clamp((W.x + 6.3) / 12.6, 0, 1) * 100 + '%'; i.top = clamp((W.z + 7.8) / 15.75, 0, 1) * 100 + '%'; i.transform = `rotate(${W.a}rad)`;
+  if (tour) guide(dt); where(l);
   const d = HOMES[cl.id], c = Math.cos(W.p), E = [d.x + W.x, .4 + W.e + HIGH, W.z]; return { ...st({ eye: E, at: [E[0] + Math.sin(W.a) * c * 4, E[1] + Math.sin(W.p) * 4, E[2] - Math.cos(W.a) * c * 4], fov: 62, inside: 1, door: 1, street: 1, walk: 1 }), main: cl.id, solo: 1 };
 }
 addEventListener('keydown', e => { if (cl?.tab === 'walk' && /^(Arrow|Key[WASD])/.test(e.code) && !e.ctrlKey && !e.metaKey) { held_.add(e.code); e.preventDefault(); } }); addEventListener('keyup', e => held_.delete(e.code)); addEventListener('blur', () => held_.clear());
@@ -270,7 +275,7 @@ addEventListener('keydown', e => { if (cl?.tab === 'walk' && /^(Arrow|Key[WASD])
 $('#mini').addEventListener('click', e => { const b = $('#mini').getBoundingClientRect(); warp(W.w.near((e.clientX - b.left) / b.width * 12.6 - 6.3, (e.clientY - b.top) / b.height * 15.75 - 7.8, mapL)); });
 
 function go(tab, now) {
-  const was = cl.tab; cl.tab = tab; held_.clear(); Object.assign(VT, { yaw: 0, tilt: 0, zoom: 0 }); if (tab === 'walk' || was === 'walk') still(); if (tab !== 'street') { nightTo = 0; mark2('time', '0'); }
+  const was = cl.tab; cl.tab = tab; held_.clear(); Object.assign(VT, { yaw: 0, tilt: 0, zoom: 0 }); if (tab === 'walk' || was === 'walk') still(); halt();
   mark($('.tabs'), x => x.dataset.c === tab); $$('.copt,.only').forEach(e => e.classList.toggle('on', e.dataset.c === tab)); $('#client .zoom').hidden = tab !== 'home' && tab !== 'street';
   if (tab === 'plan') { cl.lv = 0; H.planLevel(cl.id, 0); mark($('#plv'), x => x.dataset.v === '0'); } if (tab === 'home') { H.planLevel(cl.id, 0); } if (tab === 'walk' && !W) enter(cl.id);
   cl.intro = tab === 'home' && (now || was === 'plan') ? 0 : -1; if (cl.intro < 0) { cl.from = cl.now; cl.to = tab === 'walk' ? null : pose(tab); cl.t = cl.from && !cl.from.walk && cl.to ? 0 : 1; }
@@ -278,22 +283,58 @@ function go(tab, now) {
 function client(dt) {
   let s; if (cl.tab === 'walk') s = step(dt); else if (cl.intro >= 0) { cl.intro = Math.min(6.9, cl.intro + (calm ? 9 : dt)); s = build(cl.intro); if (cl.intro >= 6.9) { cl.intro = -1; cl.to = pose('home'); cl.from = cl.now = { ...s }; cl.t = 0; } }
   else { cl.t = Math.min(1, cl.t + dt / 1.4); s = cl.t < 1 ? lerp(cl.from, cl.to, ease(cl.t)) : { ...cl.to }; }
-  cl.now = { ...s }; s.night = night * (s.street > .5); if (cl.tab !== 'walk') { s.yaw += V.yaw; s.tilt += V.tilt; s.zoom += V.zoom; } return s;
+  cl.now = { ...s }; if (s.street > .5) shine(s); if (cl.tab !== 'walk') { s.yaw += V.yaw; s.tilt += V.tilt; s.zoom += V.zoom; } return s;
 }
 let back = 0;
 function route() {
-  const [slug, tab] = location.hash.slice(1).split('/'), id = SLUG[slug]; if (id && H) {
-    if (!cl) back = scrollY; W = null; cl = { id, tab: '', lv: 0, roof: false }; still(); body.classList.add('client'); $('#client').hidden = false; H.home(id); nightTo = night = 0; $('#roof').setAttribute('aria-pressed', false); mode('room');
-    names(); sync(); go(tab === 'walk' ? 'walk' : 'home', 1); prev = ''; size = ''; $('#client .bks').after(gl); layout();
-  } else if (cl) { cl = null; W = null; body.classList.remove('client'); $('#client').hidden = true; nightTo = night = 0; still(); sec = ''; act = shotOf = null; prev = size = was_ = ''; layout(); const t = back || chs.find(c => c.n === 'homes').top; scrollTo({ top: t, behavior: 'instant' }); pos = scrollY; names(); if (H) H.dirty(); }
+  const [slug, tab, more] = location.hash.slice(1).split('/'), id = SLUG[slug]; if (id && H) {
+    if (!cl) back = scrollY; W = null; cl = { id, tab: '', lv: 0, roof: false }; still(); body.classList.add('client'); $('#client').hidden = false; H.home(id); restore(more); $('#roof').setAttribute('aria-pressed', false); mode('room');
+    names(); sync(); go(['walk', 'street'].includes(tab) ? tab : 'home', 1); prev = ''; size = ''; $('#client .bks').after(gl); layout();
+  } else if (cl) { cl = null; W = null; body.classList.remove('client'); $('#client').hidden = true; halt(); still(); sec = ''; act = shotOf = null; prev = size = was_ = ''; layout(); const t = back || chs.find(c => c.n === 'homes').top; scrollTo({ top: t, behavior: 'instant' }); pos = scrollY; names(); if (H) H.dirty(); }
 }
 $('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.c); };
 const mode = m => { mark($('#mode'), x => x.dataset.v === m); $$('.strip').forEach(e => e.classList.toggle('on', e.dataset.m === m)); }; seg('#mode', mode);
-seg('#croom', v => room(...v.split(',').map(Number))); seg('#plv', v => { cl.lv = +v; if (cl.lv) H.planLevel(cl.id, cl.lv); else H.planLevel(cl.id, 0); });
+seg('#croom', v => { halt(); room(...v.split(',').map(Number)); }); seg('#plv', v => { cl.lv = +v; if (cl.lv) H.planLevel(cl.id, cl.lv); else H.planLevel(cl.id, 0); });
 $('#roof').onclick = () => { cl.roof = !cl.roof; $('#roof').setAttribute('aria-pressed', cl.roof); cl.intro = -1; cl.from = cl.now; cl.to = pose('home'); cl.t = 0; if (cl.roof) VT.tilt = Math.max(VT.tilt, .45); };
 $('#cback').onclick = e => { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); route(); };
 $('#save').onclick = () => { const p = H.planCanvas(cl.id, cl.lv), c = document.createElement('canvas'), n = cl.id, l = cl.lv; c.width = p.width + 160; c.height = p.height + 320; const g = c.getContext('2d'); g.fillStyle = '#1d3fd8'; g.fillRect(0, 0, c.width, c.height); g.drawImage(p, 80, 200); g.fillStyle = '#fff'; g.font = '680 90px "Anek Telugu",sans-serif'; g.fillText(tr(NAME[n]) + (HOMES[n].n ? ', ' + tr('l' + l) : ''), 80, 140); g.font = '500 40px "Anek Telugu",sans-serif'; g.fillText('Design My 3D Home', 80, c.height - 50); c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = Object.keys(SLUG).find(k => SLUG[k] === n) + (l ? '-floor-' + l : '') + '-plan.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3); }); };
 addEventListener('hashchange', route); addEventListener('popstate', route);
+
+/* ---- the sun: any hour of the day, for a home facing any way ---- */
+function shine(s) { if (!sun.on) return; s.hour = sun.now; s.face = sun.face; s.night = .92 * ease((sun.now - 17.5) / 2.1); }
+function hours() { const h = Math.round(sun.hour * 4) / 4, m = h % 1 * 60, t = `${(Math.floor(h) + 11) % 12 + 1}:${String(m).padStart(2, 0)} ${h < 12 ? 'AM' : 'PM'}`; $$('.hr').forEach(o => o.textContent = t); $$('.hour').forEach(i => { if (+i.value !== sun.hour) i.value = sun.hour; i.setAttribute('aria-valuetext', t); }); mark2('face', sun.face); }
+$$('.hour').forEach(i => i.addEventListener('input', () => { sun.on = 1; sun.hour = +i.value; hours(); }));
+
+/* ---- a guided tour, and the name and size of the room you stand in ---- */
+let spot = ''; function where(l) { const d = HOMES[cl.id], v = l ? d.levels[l - 1] : d, i = v.rooms.findIndex(r => W.x > r[1] && W.x < r[2] && W.z > r[3] && W.z < r[4]), k = cl.id + l + i + lang; if (k === spot) return; spot = k; const r = v.rooms[i]; $('#here p').textContent = r ? `${tr(r[0])}, ${ft(r[2] - r[1])} × ${ft(r[4] - r[3])}` : tr(NAME[cl.id]); if (r) { mark($('#croom'), b => b.dataset.v === l + ',' + i); $('#croom [aria-pressed=true]')?.scrollIntoView({ block: 'nearest', inline: 'center' }); } }
+let tour = null; const label = () => { $('#tour').textContent = tr(tour ? 'halt' : 'tour'); $('#tour').classList.toggle('on', !!tour); };
+function halt() { if (tour) { tour = null; label(); } }
+function guide(dt) { // a slow look across each room, then on to the next
+  tour.t -= dt; if (tour.t <= 0) { if (++tour.i >= tour.L.length) { halt(); enter(cl.id); return; } tour.t = 5.4; const [l, i] = tour.L[tour.i].dataset.v.split(',').map(Number); room(l, i); tour.a = null; return; }
+  if (tour.t > 5) return; if (tour.a === null) tour.a = W.a; const q = (5 - tour.t) / 5; W.a = tour.a + .5 * Math.sin(q * 2 * Math.PI); const v = .16 * dt; W.w.move(W, Math.sin(tour.a) * v, -Math.cos(tour.a) * v);
+}
+$('#tour').onclick = () => { if (tour) return halt(); tour = { L: [...$('#croom').children].filter(b => { const [l, i] = b.dataset.v.split(','), d = HOMES[cl.id]; return (+l ? d.levels[l - 1] : d).rooms[i][0] !== 'Car porch'; }), i: -1, t: 0, a: null }; $('#tip').classList.add('off'); label(); };
+addEventListener('pointerdown', e => { if (tour && !e.target.closest('.cdock,.ctop')) halt(); }, true); addEventListener('keydown', e => { if (/^(Arrow|Key[WASD])/.test(e.code)) halt(); });
+
+/* ---- what the visitor chose goes with them: into the message, the shared link and the photo ---- */
+const chosen = {}; function note(k) { const id = curId(); if (k !== 'face') (chosen[id] ||= new Set()).add(k); if (!kind) $('#fh').selectedIndex = TYPES.indexOf(id); }
+function picks() { const id = TYPES[$('#fh').selectedIndex], c = chosen[id], p = H?.home(id).pick, L = [], nm = (A, v) => tr(A.find(x => x[0] === v)?.[1] ?? ''); if (c && p) { if (c.has('style')) L.push(tr(['e1', 'e2', 'e3', 'e5', 'e6'][FACE.indexOf(p.style)])); if (c.has('out')) L.push(nm(OUT, p.out)); if (c.has('wall')) L.push(nm(WALL, p.wall)); if (c.has('floor')) L.push(tr('f' + (TILE.indexOf(p.floor) + 1))); } if (sun.told) L.push(tr('facing').replace('#', tr({ east: 'd1', west: 'd2', north: 'd3', south: 'd4' }[sun.face]))); return L.filter(Boolean).join(', '); }
+const SITE = 'https://designmy3dhome.github.io/', slugOf = id => Object.keys(SLUG).find(k => SLUG[k] === id);
+const link = () => { const p = cur().pick; return SITE + '#' + [slugOf(cl.id), cl.tab, [p.style, p.out.slice(1), p.wall.slice(1), p.floor, sun.on ? sun.face + '-' + sun.hour.toFixed(1) : ''].filter(Boolean).join('-')].join('/'); };
+function restore(more) { if (!more) return; const [s, o, w, f, face, h] = more.split('-'), k = cur(); if (FACE.includes(s)) k.style(s); if (OUT.some(x => x[0] === '#' + o)) k.outside('#' + o); if (WALL.some(x => x[0] === '#' + w)) k.wall('#' + w); if (TILE.includes(f)) k.floor(f); if (['east', 'west', 'north', 'south'].includes(face) && +h >= 6.5 && +h <= 20.5) { sun.on = 1; sun.face = face; sun.hour = sun.now = +h; hours(); } }
+let toastT = 0; const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2200); };
+$('#cshare').onclick = async () => { const url = link(), text = tr(NAME[cl.id]) + ', Design My 3D Home'; try { if (navigator.share) await navigator.share({ title: text, text, url }); else { await navigator.clipboard.writeText(url); toast(tr('copied')); } } catch (e) { if (e.name !== 'AbortError') prompt_(url); } };
+const prompt_ = url => { const i = document.createElement('textarea'); i.value = url; body.append(i); i.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { } i.remove(); toast(ok ? tr('copied') : url); };
+$('#cphoto').onclick = () => { // the picture on screen, with the logo under it
+  const r = H.render(shown), w = gl.width, h = gl.height, b = Math.round(Math.min(w, h) * .13), c = document.createElement('canvas'), g = c.getContext('2d'), q = g.createLinearGradient(0, 0, 0, h); c.width = w; c.height = h + b;
+  const S = [...r.sky.matchAll(/(rgb\([^)]*\)) (-?[\d.]+)%/g)].map(m => [m[1], +m[2]]), lo = Math.min(0, ...S.map(s => s[1])), hi = Math.max(100, ...S.map(s => s[1])); let sky = '#1d3fd8'; if (S.length) { sky = g.createLinearGradient(0, h * lo / 100, 0, h * hi / 100); S.forEach(([k, p]) => sky.addColorStop((p - lo) / (hi - lo), k)); }
+  g.fillStyle = sky; g.fillRect(0, 0, w, h); g.drawImage(gl, 0, 0); g.fillStyle = '#1d3fd8'; g.fillRect(0, h, w, b); const k = b * .62 / 87.22; g.save(); g.translate(b * .35, h + b * .19); g.scale(k, k); const F = { a: '#ffffff', b: '#ffb21a', c: '#ffd166', d: '#c26a00', e: '#8f4700' }; $$('#mark path').forEach(p => { g.fillStyle = F[p.getAttribute('class')]; g.fill(new Path2D(p.getAttribute('d'))); }); g.restore();
+  g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.font = `680 ${b * .34}px "Anek Telugu",sans-serif`; g.fillText('Design My 3D Home', b * 1.25, h + b * .55);
+  c.toBlob(async B => { const n = slugOf(cl?.id || 'duplex') + '.jpg', f = new File([B], n, { type: 'image/jpeg' }); if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === 'AbortError') return; } } const a = document.createElement('a'); a.href = URL.createObjectURL(B); a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 9e3); }, 'image/jpeg', .92);
+};
+$('#want').onclick = e => { e.preventDefault(); note('style'); links(); words(); history.pushState(null, '', location.pathname + location.search); back = 1; route(); jump('contact'); };
+const farE = $('#far'); let farK = -1; function far(y) { const k = Math.round(y / Math.max(1, chs.at(-1).end) * 500) / 500; if (k !== farK) farE.style.transform = `scaleX(${farK = k})`; }
+label();
 
 /* ---- moving around ---- */
 const jump = (n, q = 0) => { for (const c of chs) for (const s of c.steps) if (s.n === n) scrollTo({ top: s.top + s.h * q, behavior: 'instant' }); pos = scrollY; };
@@ -303,17 +344,17 @@ $$('.plans button').forEach(b => b.addEventListener('click', () => jump('price',
 $$('.pickh button').forEach(b => b.addEventListener('click', () => { tapped = 0; jump('h-' + b.dataset.h, b.dataset.h === 'single' ? 0 : .3); }));
 
 /* ---- start ---- */
-setLang(store('d3-lang') === 'te' ? 'te' : 'en'); addEventListener('resize', layout); layout(); chs.forEach(c => look(c, c.top)); tip(); mark2('time', '0');
+setLang(store('d3-lang') === 'te' ? 'te' : 'en'); addEventListener('resize', layout); layout(); chs.forEach(c => look(c, c.top)); tip(); hours();
 const boot = () => {
   try { chs[0].pin.querySelector('.bks').after(gl); H = Home3D(gl, window.D3_TEST || {}); was_ = ''; layout(); words(); sync(); prev = ''; route(); if (window.D3_TEST) { H.warm.forEach(f => f()); gl.classList.add('on'); } else ready(); }
-  catch (err) { console.error(err); H = null; root.classList.add('nogl'); }
+  catch (err) { console.error(err); H = null; $('#draft').remove(); root.classList.add('nogl'); }
   if (!H && !window.D3_TEST) requestAnimationFrame(frame);
 };
 /* the graphics chip prepares in the background, then the picture fades in. The rest is made in small pieces between frames */
 function ready() {
-  Promise.race([H.compile(), new Promise(r => setTimeout(r, 5000))]).catch(() => { }).then(() => { requestAnimationFrame(t => { last = t; frame(t); gl.classList.add('on'); }); const job = H.prepare(); busy = true;
+  Promise.race([H.compile(), new Promise(r => setTimeout(r, 5000))]).catch(() => { }).then(() => { requestAnimationFrame(t => { last = t; frame(t); gl.classList.add('on'); const d = $('#draft'); d.classList.add('off'); setTimeout(() => d.remove(), 900); }); const job = H.prepare(); busy = true;
     let wait = 0; const go = () => { const t = performance.now(), calm_ = t - scrolled > 160 && !pts.size; if (calm_ || wait !== 2) do { const r = job.next(); wait = r.value; if (r.done) { busy = false; frames = slow = 0; return; } if (wait) break; } while (performance.now() - t < (calm_ ? 5 : 1)); setTimeout(go, 24); }; setTimeout(go, 700); });
 }
 Promise.race([document.fonts?.load ? Promise.all([document.fonts.load('680 38px "Anek Telugu"', 'Living'), document.fonts.load('680 38px "Anek Telugu"', 'ఇల్లు')]).catch(() => { }) : 0, new Promise(r => setTimeout(r, 1800))]).then(() => setTimeout(() => { fit(); boot(); }, 30));
-if (window.D3_TEST) Object.assign(window.D3_TEST, { jump, choose, go: t => go(t), walker: () => W, mk: i => H.walker(i), view: V, step(t, intro) { if (t !== undefined) ht = t; if (cl) { if (intro !== undefined) cl.intro = intro; else if (cl.intro >= 0) cl.intro = 6.9; cl.t = 1; } Object.assign(V, VT); night = nightTo; rebuilt = 1; prev = ''; const p = playing; playing = false; const q = requestAnimationFrame; window.requestAnimationFrame = () => 0; pos = scrollY; frame(performance.now()); frame(performance.now()); pos = scrollY; frame(performance.now()); if (cl && cl.t < 1) { cl.t = 1; frame(performance.now()); } window.requestAnimationFrame = q; playing = p; } });
+if (window.D3_TEST) Object.assign(window.D3_TEST, { jump, choose, go: t => go(t), walker: () => W, mk: i => H.walker(i), view: V, step(t, intro) { if (t !== undefined) ht = t; if (cl) { if (intro !== undefined) cl.intro = intro; else if (cl.intro >= 0) cl.intro = 6.9; cl.t = 1; } Object.assign(V, VT); sun.now = sun.hour; rebuilt = 1; prev = ''; const p = playing; playing = false; const q = requestAnimationFrame; window.requestAnimationFrame = () => 0; pos = scrollY; frame(performance.now()); frame(performance.now()); pos = scrollY; frame(performance.now()); if (cl && cl.t < 1) { cl.t = 1; frame(performance.now()); } window.requestAnimationFrame = q; playing = p; } });
 }

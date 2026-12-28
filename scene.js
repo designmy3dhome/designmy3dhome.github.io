@@ -346,11 +346,11 @@ const UPM = [[-4.4, 2.2, -2.3, 4.2], [-4.4, -4.6, -2.3, -2.7], [2.3, -4.25, 4.4,
 const UP_A = { walls: UPW, marks: UPM, posts: [[4.2, 5.2]], stairs: 1,
   rooms: [['Bedroom 2', -4.5, .5, 1, 5.5, -1.1, 3.1], ['Lounge', -4.5, 2.2, -1, 1, -1.6, 0], ['Bedroom 3', -4.5, -1.3, -5.5, -1, -2.9, -1.8], ['Bath', -1.3, .9, -5.5, -3.2, -.2, -4.3, 1], ['Bedroom 4', .9, 4.5, -5.5, -1, 2.7, -1.7], ['Balcony', .5, 4.5, 2.3, 5.5, 2.5, 4]],
   furn: [['bed', -3.32, 3.2, hip], ['side', -4.15, 4.6], ['wardrobe', .14, 4.2, Math.PI], ['plant', -3.95, 1.5], ['chair', -3.8, -.35, 2.4], ['rug', -2.3, .02], ['lamp', -4.2, .7], ['bed', -3.32, -3.6, hip], ['side', -4.15, -5.1], ['wardrobe', -1.65, -4.5, Math.PI], ['wc', -.9, -4.9], ['basin', .45, -5.15], ['bed', 3.35, -3.3, -hip], ['side', 4.18, -4.7], ['wardrobe', 1.25, -4.6], ['chair', 3.5, 4.2, 3.6], ['plant', 1.0, 4.9]],
-  views: { bedroom2: [[.1, 1.7, 1.5], [-3.6, 1, 4.2]], bedroom3: [[-1.75, 1.7, -1.5], [-3.7, .95, -4.3]], bedroom4: [[1.35, 1.7, -1.5], [3.7, .95, -4.1]], balcony: [[1.3, 1.7, 2.9], [3.2, 1.3, 7]] } };
+  views: { lounge: [[1.75, 1.7, .1], [-3.8, 1.2, -.3]], bedroom2: [[.1, 1.7, 1.5], [-3.6, 1, 4.2]], bedroom3: [[-1.75, 1.7, -1.5], [-3.7, .95, -4.3]], bedroom4: [[1.35, 1.7, -1.5], [3.7, .95, -4.1]], balcony: [[1.3, 1.7, 2.9], [3.2, 1.3, 7]] } };
 const UP_B = { ...UP_A, marks: [[-4.4, 2, -3.5, 4.6], [0, 2.4, .4, 4.6], ...UPM.slice(1)],
   rooms: [['Family hall', -4.5, .5, 1, 5.5, -1.7, 3.1], ['Study', -4.5, 2.2, -1, 1, -1.6, 0], ['Bedroom 5', -4.5, -1.3, -5.5, -1, -2.9, -1.8], ['Bath', -1.3, .9, -5.5, -3.2, -.2, -4.3, 1], ['Bedroom 6', .9, 4.5, -5.5, -1, 2.7, -1.7], ['Balcony', .5, 4.5, 2.3, 5.5, 2.5, 4]],
   furn: [['rug', -2.2, 3.3], ['sofa', -3.88, 3.3, hip], ['chair', -1.75, 4.7, .5], ['table', -2.3, 3.2, hip], ['tv', .2, 3.5, -hip], ['plant', -4.0, 1.5], ['dining4', -3.4, 0, hip], ['bed', -3.32, -3.6, hip], ['wardrobe', -1.65, -4.5, Math.PI], ['wc', -.9, -4.9], ['basin', .45, -5.15], ['bed', 3.35, -3.3, -hip], ['side', 4.18, -4.7], ['wardrobe', 1.25, -4.6], ['plant', 4, 4.7], ['chair', 2.2, 4.2, 2.6]],
-  views: { family: [[.1, 1.7, 1.5], [-3.6, 1.1, 4.2]], bedroom5: UP_A.views.bedroom3, bedroom6: UP_A.views.bedroom4, terrace: UP_A.views.balcony } };
+  views: { study: [[1.75, 1.7, .1], [-3.8, 1.2, -.1]], familyhall: [[.1, 1.7, 1.5], [-3.6, 1.1, 4.2]], bedroom5: UP_A.views.bedroom3, bedroom6: UP_A.views.bedroom4, balcony: UP_A.views.balcony } };
 const STY_STACK = { modern: ['#f4f3ef', '#474c55'], classic: ['#f3dfb4', '#8f5a3c'], stone: ['#dfe3e4', '#3a3d43'], brick: ['#e8e4dc', '#26272b'], arch: ['#f6ead6', '#b98d5e'] };
 function* upperStack(k, U0, o) { // k holds the shell; rooms and furniture go in their own groups so they can wait until someone walks in
   const real = o.lite ? null : new Kit(U0, o), fake = new Kit(U0, o);
@@ -590,7 +590,7 @@ window.Home3D = function (canvas, opt = {}) {
       $2`); }
   const R = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep });
   R.setClearColor(0, 0); R.toneMapping = T.ACESFilmicToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.debug.checkShaderErrors = !!opt.keep;
-  R.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 1.75)); aniso = Math.min(8, R.capabilities.getMaxAnisotropy());
+  R.setPixelRatio(Math.min(devicePixelRatio || 1, small ? (navigator.deviceMemory || 8) <= 4 ? 1.2 : 1.5 : 1.75)); aniso = Math.min(8, R.capabilities.getMaxAnisotropy());
   const S = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 500);
   materials();
   // reflections come from a small sky box
@@ -645,7 +645,7 @@ window.Home3D = function (canvas, opt = {}) {
     } api.dirty();
   }
   let seenS = null; S.matrixWorldAutoUpdate = false;
-  let dirty = true, W = 1, HH = 1, late = false, wait = 0, tk = ''; const pv = new T.Vector3(), nightC = new T.Color('#8fa4ff');
+  let dirty = true, W = 1, HH = 1, late = false, wait = 0, rest = 3, tk = ''; const pv = new T.Vector3(), nightC = new T.Color('#8fa4ff'), lowC = new T.Color('#ff9a50'), FACING = { east: [0, 1, -1, 0], south: [1, 0, 0, 1], west: [0, -1, 1, 0], north: [-1, 0, 0, -1] }; // where east and south lie when the front of the home looks this way
   const api = {
     HOMES, home: need, info: R.info, setLabels, walker: id => walker(HOMES[id]), top: (id, l) => l ? F1 + (l - 1) * LH : 0,
     planCanvas: (id, l = 0) => planTexture(l ? HOMES[id].levels[l - 1] : HOMES[id], 1), planLevel(id, l) { const h = need(id); h.maps ||= [h.pm.uniforms.map.value]; h.pm.uniforms.map.value = h.maps[l] ||= planTexture(HOMES[id].levels[l - 1]); dirty = true; },
@@ -670,14 +670,14 @@ window.Home3D = function (canvas, opt = {}) {
     compile() { return R.compileAsync ? R.compileAsync(S, cam) : Promise.resolve(); },
     shot(c) { const g = c.getContext('2d'); if (c.width !== canvas.width || c.height !== canvas.height) { c.width = canvas.width; c.height = canvas.height; } else g.clearRect(0, 0, c.width, c.height); g.drawImage(canvas, 0, 0); },
     dirty() { dirty = true; R.shadowMap.needsUpdate = true; }, needs: () => dirty || late,
-    lighter() { const p = R.getPixelRatio(); if (p <= .75) return false; R.setPixelRatio(Math.max(.75, p * .8)); api.size(W, HH); return true; },
+    lighter() { const p = R.getPixelRatio(); if (p <= .75) { rest = 9; return false; } R.setPixelRatio(Math.max(.75, p * .8)); api.size(W, HH); return true; },
     size(w, h) { W = w; HH = h; R.setSize(w, h, false); dirty = true; },
     screen(x, y, z) { pv.set(x, y, z).project(cam); return [(pv.x + 1) / 2 * W, (1 - pv.y) / 2 * HH]; },
     render(s) {
       dirty = false; seenS = s; const wide = W / HH, main = s.main || 'duplex', cx = s.solo ? HOMES[main].x : 0, tX = s.at[0], n = clamp(s.night), sv = clamp(s.street), p = clamp(s.paint);
-      const day = clamp(s.day ?? ease((p - .1) / .7)), sh = JSON.stringify([s.rise, s.up, s.furn, sv, s.door, n, s.bs, s.bc, s.bk, s.mv, s.bh, s.brick, s.ph, s.lg, s.row, s.pt, s.walk, Math.round(tX / 8), main].map(v => typeof v === 'number' ? Math.round(v * 300) : v));
+      const day = clamp(s.day ?? ease((p - .1) / .7)), sh = JSON.stringify([s.rise, s.up, s.furn, sv, s.door, n, s.bs, s.bc, s.bk, s.mv, s.bh, s.brick, s.ph, s.lg, s.row, s.pt, s.walk, Math.round(tX / 8), main, (s.hour || 0) / 6, s.face].map(v => typeof v === 'number' ? Math.round(v * 300) : v));
       /* while things move, shadows are redrawn every third frame, and once more when they stop */
-      if (sh !== api._sh) { api._sh = sh; late = true; } if (late && --wait <= 0) { late = false; wait = 3; R.shadowMap.needsUpdate = true; } if (R.shadowMap.needsUpdate) late = false;
+      if (sh !== api._sh) { api._sh = sh; late = true; } if (late && --wait <= 0) { late = false; wait = rest; R.shadowMap.needsUpdate = true; } if (R.shadowMap.needsUpdate) late = false;
       U.sweep.value = p >= 1 && !s.sw ? 1e5 : cx * .86 + mix(-24, 24, p) + (s.sw || 0); U.night.value = n;
       if (s.solo) need(main); else for (const id in HOMES) if (Math.abs(HOMES[id].x - tX) < 40) need(id); if (!rowOn && !s.solo && Math.abs(-120 - tX) < 50) buildRow();
       for (const id in homes) { const h = homes[id], x = h.x; h.g.visible = s.solo ? id === main : Math.abs(x - tX) < 48; if (!h.g.visible) continue; h.walk(!!s.walk && id === main); if (id === main) { h.set(s.plan, s.rise, s.furn, s.up, s.door, Math.min(1, Math.max(ease(p * 5), ease(s.up), ease((s.sw - 10) / 20)))); h.plot.visible = p > 0; } else { const b = { single: s.bs, court: s.bc, g2: s.bg }[id] ?? 1; h.grow(b); h.plot.visible = b > .42; } }
@@ -693,6 +693,10 @@ window.Home3D = function (canvas, opt = {}) {
       R.toneMappingExposure = mix(mix(.95, 1.32, clamp(s.inside) * clamp((8 - s.eye[2]) / 5)), 1.15, n);
       const sr = sv > .02 ? 27 : row.visible ? 25 : 13; if (sun.shadow.camera.right !== sr) { Object.assign(sun.shadow.camera, { left: -sr, right: sr, top: sr, bottom: -sr, near: 1, far: 90 }); sun.shadow.camera.updateProjectionMatrix(); R.shadowMap.needsUpdate = true; }
       const sx = Math.round(tX / 2) * 2; if (sun.target.position.x !== (sv > .02 || s.inside > .5 ? cx : sx)) R.shadowMap.needsUpdate = true; const S0 = sv > .02 || s.inside > .5 ? cx : sx; sun.target.position.set(S0, 1, 1); sun.position.set(S0 - 17, 26, 25);
+      if (s.hour) { // the real path of the sun over a home facing this way: up in the east, a little to the south at noon, down in the west
+        const f = FACING[s.face] || FACING.east, t = clamp((s.hour - 6) / 12.5, .045, .955) * Math.PI, q = Math.cos(t), h = Math.sin(t), k = 40 / Math.hypot(q, h, .32), low = 1 - ease(h / .55), v = (a, b) => mix(a, b, ease(n * 1.6));
+        sun.position.set(S0 + v((f[0] * q + f[2] * .32) * k, -17), v(h * k, 26), v((f[1] * q + f[3] * .32) * k, 25)); sun.color.set('#fff0d6').lerp(lowC, low * .85).lerp(nightC, n); sun.intensity = mix(3.5 * (1 - low * .4), .28, n);
+      }
       // camera
       let [ex, ey, ez] = s.eye, [ax, ay, az] = s.at, fov = s.fov; const dx = ex - ax, dz = ez - az;
       if (s.inside > .5 && s.tilt) ay = ey + (ay - ey) + Math.tan(s.tilt) * Math.hypot(dx, dz); if (s.yaw) { const c = Math.cos(s.yaw), q = Math.sin(s.yaw); if (s.inside > .5) { ax = ex - dx * c - dz * q; az = ez + dx * q - dz * c; } else { ex = ax + dx * c + dz * q; ez = az - dx * q + dz * c; } }
@@ -708,5 +712,5 @@ window.Home3D = function (canvas, opt = {}) {
   };
   return api;
 };
-Object.assign(window.Home3D, { clamp, mix, ease, HOMES });
+Object.assign(window.Home3D, { ft, clamp, mix, ease, HOMES });
 })();
