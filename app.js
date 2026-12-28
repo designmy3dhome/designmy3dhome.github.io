@@ -66,7 +66,7 @@ const CH = {
     ['plan', 150, [0, { ...TOP, ...LINE, rise: 0, ox: .17, my: .13 }], [.75, { ...TOP, ...LINE, rise: 0, ox: .17, my: .13 }]],
     ['rise', 170, [.05, { ...ISO, ...LINE, rise: .08 }], [.9, { ...ISO, ...LINE, eye: [13, 15, 22.5], rise: 1 }]],
     ['rooms', 200, [0, { ...ISO, eye: [10, 18, 22.5], up: 0, furn: .3, paint: 0 }], [.3, { ...ISO, eye: [9, 18.5, 22.5], up: 0, furn: 1, paint: .1 }, 1], [.8, { ...ISO, eye: [5, 19, 23], up: 0 }]],
-    ['walk', 620, [0, { eye: [1.4, 2.4, 17.5], at: [-.6, 2.5, 2], fov: 44, inside: 1 }], [.12, { eye: [.9, 2.2, 14.5], at: [-.3, 2.2, 2], fov: 46, inside: 1 }, 1], [.3, { ...IN, eye: [1.3, 1.95, 6], at: [1.25, 1.85, 0], fov: 54 }, 1], [.43, { ...IN, eye: [1.2, 1.95, 1.2], at: [-1.2, 1.4, -2.2] }, 1], [.52, { ...IN, eye: [.1, 1.9, -2.6], at: [2.6, 1.3, -2.9] }], [.61, { ...IN, eye: [1.55, 1.95, -2.35], at: [3.7, .9, -3.9] }], [.67, { ...IN, eye: [.8, 1.9, -2.6], at: [3.2, 1.1, -3.5] }], [.72, { ...IN, eye: [-.1, 1.9, -2.3], at: [-.2, 1.5, -5.5] }, 1], [.78, { ...IN, eye: [-1.2, 1.9, -1.5], at: [-3.4, 1.2, -4] }, 1], [.85, { ...IN, eye: [-2.2, 1.9, -2.1], at: [-3.5, 1.05, -5] }], [1, LIV]],
+    ['walk', 620, [0, { eye: [1.4, 2.4, 17.5], at: [-.6, 2.5, 2], fov: 44, inside: 1 }], [.12, { eye: [.9, 2.2, 14.5], at: [-.3, 2.2, 2], fov: 46, inside: 1 }, 1], [.3, { ...IN, eye: [1.3, 1.95, 6], at: [1.25, 1.85, 0], fov: 54 }, 1], [.42, { ...IN, eye: [1.2, 1.95, 1.2], at: [-1.2, 1.4, -2.2] }, 1], [.5, { ...IN, eye: [-1.2, 1.9, -1.5], at: [-3.4, 1.2, -4] }, 1], [.58, { ...IN, eye: [-2.2, 1.9, -2.1], at: [-3.5, 1.05, -5] }], [.63, { ...IN, eye: [-1.6, 1.9, -1.8], at: [-2.9, 1.3, -4.6] }, 1], [.7, { ...IN, eye: [.1, 1.9, -2.35], at: [2.6, 1.3, -2.9] }, 1], [.77, { ...IN, eye: [1.5, 1.95, -2.4], at: [3.7, .9, -3.9] }], [.82, { ...IN, eye: [.7, 1.9, -2.5], at: [3.2, 1.1, -3.1] }, 1], [.91, { ...IN, eye: [.1, 1.9, -1.7], at: [-1.5, 1.3, 2.6] }, 1], [1, LIV]],
     ['inside', 150, [0, LIV], [1, LIV]]],
   elev: [{ base: [255, 178, 26], grid: '#0d1a4d', shade: '#5a3a00' },
     ['elev', 170, [0, { ...SHOW, eye: [14, 5.4, 25], at: [0, 3.2, 1], fov: 36, far: 1.6, oy: -.1, my: -.03, p: { far: 1.8 } }], [.9, { ...SHOW, eye: [6, 5.4, 28], at: [0, 3.2, 1], fov: 36, far: 1.6, oy: -.1, my: -.03, p: { far: 1.8 } }]]],
@@ -121,12 +121,20 @@ function hero(t) { // one loop: plan, walls, rooms, roof, colour, rest, back to 
 }
 function lerp(a, b, t) { const o = {}; for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((v, i) => mix(v, b[k]?.[i] ?? v, t)) : typeof a[k] === 'number' ? mix(a[k], b[k] ?? a[k], t) : a[k]; return o; }
 
+/* indoors the head turns like a person's does, instead of the view sliding through a wall */
+function turn(o, a, b, t) {
+  const g = s => { const x = s.at[0] - s.eye[0], y = s.at[1] - s.eye[1], z = s.at[2] - s.eye[2], h = Math.hypot(x, z); return [Math.atan2(x, z), y / h, h]; }, A = g(a), B = g(b); let d = B[0] - A[0]; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI;
+  const w = A[0] + d * t, h = mix(A[2], B[2], t), y = mix(A[1], B[1], t); o.at = [o.eye[0] + Math.sin(w) * h, o.eye[1] + y * h, o.eye[2] + Math.cos(w) * h]; return o;
+}
+
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, gl = $('#gl'), shot = $('#shot');
 const chs = $$('.ch').map(e => { const [cfg, ...steps] = CH[e.dataset.c]; return { n: e.dataset.c, e, cfg, pin: e.querySelector('.pin'), bg: e.querySelector('.bg'), day: e.classList.contains('day'), sum: steps.reduce((a, s) => a + s[1], 0), steps: steps.map(([n, vh, ...k]) => ({ n, vh, k, dock: e.querySelector(`[data-s="${n}"]`) })), bks: Object.fromEntries([...e.querySelectorAll('.bk')].map(b => [b.dataset.b, b])) }; });
 chs.forEach(c => { c.e.style.height = c.sum + 100 + 'vh'; c.e.style.height = c.sum + 100 + 'lvh'; });
 let P = 1, last = 0, wasTall = tall(), size = '';
+let was_ = '';
 function layout() {
-  P = chs[0].pin.offsetHeight; const u = P / 100;
+  const h = chs[0].pin.offsetHeight, k = innerWidth + 'x' + h; if (k === was_ && !cl) return; was_ = k; // the phone's address bar sliding away changes nothing here
+  P = h; const u = P / 100;
   for (const c of chs) { c.top = c.e.offsetTop; c.end = c.top + c.e.offsetHeight - P; let y = c.top; c.keys = []; for (const s of c.steps) { s.top = y; s.h = s.vh * u; y += s.h; for (const [q, o, lin] of s.k) c.keys.push({ y: s.top + q * s.h, f: o === 'hero' ? () => hero(ht) : o === 'evening' ? evening : 0, s: Array.isArray(o) ? at(...o) : typeof o === 'object' ? st(o) : 0, lin }); } }
   if (wasTall !== tall()) { wasTall = tall(); words(); if (cl && cl.intro < 0) go(cl.tab); }
   if (H && gl.parentNode !== body) measure(); fit();
@@ -136,7 +144,7 @@ function measure() { const z = gl.parentNode, n = z.clientWidth + 'x' + z.client
 function fit() { for (const e of $$('.bk')) { e.style.fontSize = ''; const w = Math.max(...[...e.querySelectorAll('.ln>span')].map(x => x.offsetWidth)), W = e.clientWidth; if (W && w > W) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * W / w * .985 + 'px'; } }
 function stateAt(c, y) {
   const K = c.keys; let i = 0; while (i < K.length - 1 && K[i + 1].y <= y) i++; const a = K[i], b = K[i + 1], A = a.f ? a.f() : a.s; if (!b || y <= a.y) return { ...A };
-  const t = clamp((y - a.y) / (b.y - a.y)); return lerp(A, b.s, b.lin || a.lin ? t : ease(t));
+  const t = clamp((y - a.y) / (b.y - a.y)); const e = b.lin || a.lin ? t : ease(t), o = lerp(A, b.s, e); return A.inside === 1 && b.s.inside === 1 ? turn(o, A, b.s, e) : o;
 }
 /* what is said and which controls show at this point of a chapter */
 let howI = -1;
@@ -154,12 +162,12 @@ function look(c, y) {
 function reveal(c, y) { const o = { contact: c.n === 'contact' ? 1 : 0 }; for (const [id] of WORDS) { const s = c.steps.find(x => x.n === id); if (!s) continue; const q = (y - s.top) / s.h; o[id] = id === 'walk' ? Math.min(clamp((q + .05) / .06), clamp((.22 - q) / .03)) : id === 'inside' ? clamp((q + .1) / .2) : id === 'street' ? clamp((.4 - q) / .1) : Math.min(clamp((q + .06) / .24), clamp((.96 - q) / .12)); } return o; }
 
 /* ---- drawing. One 3D canvas moves into the chapter on screen; while two chapters are visible the old one keeps a still picture ---- */
-let ht = calm ? 12 : 0, playing = !calm, night = 0, nightTo = 0, pos = scrollY, act = null, shotOf = null, sec = '', prev = '', slow = 0, frames = 0, wig = 0;
+let ht = calm ? 12 : 0, playing = !calm, night = 0, nightTo = 0, pos = scrollY, act = null, shotOf = null, sec = '', prev = '', slow = 0, frames = 0, wig = 0, busy = false;
 const V = { yaw: 0, tilt: 0, zoom: 0 }, VT = { yaw: 0, tilt: 0, zoom: 0 }, still = () => { Object.assign(V, { yaw: 0, tilt: 0, zoom: 0 }); Object.assign(VT, V); };
 function draw(c, s, pin, bg, force) {
   if (gl.parentNode !== pin) { bg.after(gl); pin.querySelector('.bks').after(gl); measure(); force = 1; }
   const key = JSON.stringify(s); if (!force && key === prev && !H.needs()) return false; prev = key; const r = H.render({ ...s, ...c?.cfg }), b = c?.cfg.base || [29, 63, 216];
-  bg.style.background = r.sky || `rgb(${b})`; const day = c?.day || r.day > .45 && s.night < .5; if (c) c.lit = day; pin.classList.toggle('day', !!day); return true;
+  const k = r.sky || `rgb(${b})`; if (bg._k !== k) bg.style.background = bg._k = k; const day = c?.day || r.day > .45 && s.night < .5; if (c) c.lit = day; pin.classList.toggle('day', !!day); return true;
 }
 function full(c, y) {
   const s = stateAt(c, y); s.tx = reveal(c, y); if (c.n === 'street') s.night = night; s.yaw += V.yaw; s.tilt += V.tilt; s.zoom += V.zoom;
@@ -171,7 +179,7 @@ function frame(now) {
   night = go1(night, nightTo, .004, 4); for (const k in V) V[k] = go1(V[k], VT[k], .0006, 8); if (rebuilt < 1) rebuilt = Math.min(1, rebuilt + dt / 2.4);
   if (cl) { if (H) { const s = client(dt); if (draw(null, s, $('#client'), $('#client .bg'))) pace(dt); } return; }
   const y = scrollY; let i = 0; while (i < chs.length - 1 && chs[i + 1].top <= y) i++; const C = chs[i], zone = y > C.end + 1 && i < chs.length - 1, A = zone ? chs[i + 1] : C;
-  if (zone && H && shotOf !== C) { look(C, C.end); draw(C, full(C, C.end), C.pin, C.bg, 1); H.shot(shot); C.pin.querySelector('.bks').after(shot); shotOf = C; } else if (!zone) shotOf = null;
+  if (zone && H && shotOf !== C) { look(C, C.end); draw(C, full(C, C.end), C.pin, C.bg, 1); H.shot(shot); C.pin.querySelector('.bks').after(shot); shotOf = C; return; } else if (!zone) shotOf = null;
   if (A !== act) { act = A; pos = y; tapped = 0; }
   pos = clamp((pos + (y - pos) * (1 - Math.exp(-dt * 8)) - A.top) / Math.max(1, A.end - A.top)) * (A.end - A.top) + A.top; if (Math.abs(y - pos) < .3) pos = y;
   const S = look(A, pos); if (S.n !== sec) { sec = S.n; if (zone) still(); else Object.assign(VT, { yaw: 0, tilt: 0, zoom: 0 }); cyc = 1.6; if (sec !== 'street') { nightTo = 0; if (zone) night = 0; mark2('time', '0'); } sync(); }
@@ -179,9 +187,10 @@ function frame(now) {
   if (!zone) { if (sec === 'hero') { if (playing) ht = (ht + dt) % HT; reel(); } demo(dt); }
   if (draw(A, full(A, pos), A.pin, A.bg)) pace(dt);
 }
-function pace(dt) { if (dt > .034) slow++; if (++frames === 90) { if (slow > 45) { H.lighter(); H.dirty(); shotOf = null; } frames = slow = 0; } }
+/* if this phone cannot keep up, draw a little smaller at once instead of stuttering */
+function pace(dt) { if (busy) return; if (dt > .023) slow++; if (++frames === 24) { if (slow > 13 && H.lighter()) { H.dirty(); if (!cl) shotOf = null; } frames = slow = 0; } }
 const MARK = [0, 1.7, 4.3, 6.1, 10.2];
-function reel() { $$('.reel i').forEach((b, i) => b.style.setProperty('--p', ht > 15.6 ? 1 - ease((ht - 15.6) / 1.3) : clamp((ht - MARK[i]) / (MARK[i + 1] - MARK[i])))); }
+const bars = $$('.reel i'); function reel() { bars.forEach((b, i) => b.style.setProperty('--p', ht > 15.6 ? 1 - ease((ht - 15.6) / 1.3) : clamp((ht - MARK[i]) / (MARK[i + 1] - MARK[i])))); }
 $$('.reel [data-at]').forEach(b => b.addEventListener('click', () => { ht = +b.dataset.at; if (H) H.dirty(); }));
 const showPlay = () => { $('#play').classList.toggle('off', !playing); $('#play').setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation'); }; showPlay();
 $('#play').addEventListener('click', () => { playing = !playing; showPlay(); });
@@ -276,7 +285,7 @@ function route() {
   const [slug, tab] = location.hash.slice(1).split('/'), id = SLUG[slug]; if (id && H) {
     if (!cl) back = scrollY; W = null; cl = { id, tab: '', lv: 0, roof: false }; still(); body.classList.add('client'); $('#client').hidden = false; H.home(id); nightTo = night = 0; $('#roof').setAttribute('aria-pressed', false); mode('room');
     names(); sync(); go(tab === 'walk' ? 'walk' : 'home', 1); prev = ''; size = ''; $('#client .bks').after(gl); layout();
-  } else if (cl) { cl = null; W = null; body.classList.remove('client'); $('#client').hidden = true; nightTo = night = 0; still(); sec = ''; act = shotOf = null; prev = size = ''; layout(); const t = back || chs.find(c => c.n === 'homes').top; scrollTo({ top: t, behavior: 'instant' }); pos = scrollY; names(); if (H) H.dirty(); }
+  } else if (cl) { cl = null; W = null; body.classList.remove('client'); $('#client').hidden = true; nightTo = night = 0; still(); sec = ''; act = shotOf = null; prev = size = was_ = ''; layout(); const t = back || chs.find(c => c.n === 'homes').top; scrollTo({ top: t, behavior: 'instant' }); pos = scrollY; names(); if (H) H.dirty(); }
 }
 $('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) go(b.dataset.c); };
 const mode = m => { mark($('#mode'), x => x.dataset.v === m); $$('.strip').forEach(e => e.classList.toggle('on', e.dataset.m === m)); }; seg('#mode', mode);
@@ -296,10 +305,15 @@ $$('.pickh button').forEach(b => b.addEventListener('click', () => { tapped = 0;
 /* ---- start ---- */
 setLang(store('d3-lang') === 'te' ? 'te' : 'en'); addEventListener('resize', layout); layout(); chs.forEach(c => look(c, c.top)); tip(); mark2('time', '0');
 const boot = () => {
-  try { chs[0].pin.querySelector('.bks').after(gl); H = Home3D(gl, window.D3_TEST || {}); layout(); words(); sync(); H.render(st({ ...HOME, street: 1 })); prev = ''; gl.classList.add('on'); route(); if (window.D3_TEST) H.warm.forEach(f => f()); else { const L = [...H.warm], w = () => { L.shift()(); H.dirty(); if (L.length) setTimeout(w, 700); }; setTimeout(w, 1500); } }
+  try { chs[0].pin.querySelector('.bks').after(gl); H = Home3D(gl, window.D3_TEST || {}); was_ = ''; layout(); words(); sync(); prev = ''; route(); if (window.D3_TEST) { H.warm.forEach(f => f()); gl.classList.add('on'); } else ready(); }
   catch (err) { console.error(err); H = null; root.classList.add('nogl'); }
-  if (!window.D3_TEST) requestAnimationFrame(frame);
+  if (!H && !window.D3_TEST) requestAnimationFrame(frame);
 };
+/* the graphics chip prepares in the background, then the picture fades in. The rest is made in small pieces between frames */
+function ready() {
+  Promise.race([H.compile(), new Promise(r => setTimeout(r, 5000))]).catch(() => { }).then(() => { requestAnimationFrame(t => { last = t; frame(t); gl.classList.add('on'); }); const job = H.prepare(); busy = true;
+    let wait = 0; const go = () => { const t = performance.now(), calm_ = t - scrolled > 160 && !pts.size; if (calm_ || wait !== 2) do { const r = job.next(); wait = r.value; if (r.done) { busy = false; frames = slow = 0; return; } if (wait) break; } while (performance.now() - t < (calm_ ? 5 : 1)); setTimeout(go, 24); }; setTimeout(go, 700); });
+}
 Promise.race([document.fonts?.load ? Promise.all([document.fonts.load('680 38px "Anek Telugu"', 'Living'), document.fonts.load('680 38px "Anek Telugu"', 'ఇల్లు')]).catch(() => { }) : 0, new Promise(r => setTimeout(r, 1800))]).then(() => setTimeout(() => { fit(); boot(); }, 30));
-if (window.D3_TEST) Object.assign(window.D3_TEST, { jump, choose, go: t => go(t), walker: () => W, mk: i => H.walker(i), view: V, step(t, intro) { if (t !== undefined) ht = t; if (cl) { if (intro !== undefined) cl.intro = intro; else if (cl.intro >= 0) cl.intro = 6.9; cl.t = 1; } Object.assign(V, VT); night = nightTo; rebuilt = 1; prev = ''; const p = playing; playing = false; const q = requestAnimationFrame; window.requestAnimationFrame = () => 0; pos = scrollY; frame(performance.now()); pos = scrollY; frame(performance.now()); if (cl && cl.t < 1) { cl.t = 1; frame(performance.now()); } window.requestAnimationFrame = q; playing = p; } });
+if (window.D3_TEST) Object.assign(window.D3_TEST, { jump, choose, go: t => go(t), walker: () => W, mk: i => H.walker(i), view: V, step(t, intro) { if (t !== undefined) ht = t; if (cl) { if (intro !== undefined) cl.intro = intro; else if (cl.intro >= 0) cl.intro = 6.9; cl.t = 1; } Object.assign(V, VT); night = nightTo; rebuilt = 1; prev = ''; const p = playing; playing = false; const q = requestAnimationFrame; window.requestAnimationFrame = () => 0; pos = scrollY; frame(performance.now()); frame(performance.now()); pos = scrollY; frame(performance.now()); if (cl && cl.t < 1) { cl.t = 1; frame(performance.now()); } window.requestAnimationFrame = q; playing = p; } });
 }
