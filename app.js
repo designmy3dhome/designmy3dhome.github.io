@@ -1,6 +1,8 @@
 {
 /* ---- Settings you may want to edit ---- */
 const WHATSAPP = '918125259053';
+/* package prices: [ground floor, G+1, G+2] */
+const PRICE = [['₹2,999', '₹4,499', '₹5,999'], ['₹4,999', '₹7,499', '₹9,999'], ['₹9,999', '₹14,999', '₹19,999']];
 
 /* ---- Telugu. A bar | starts a new line ---- */
 const TE = {
@@ -12,7 +14,7 @@ const TE = {
   cbh: 'ముందే 3Dలో మారిస్తే', cb0: 'ముందు 3Dలో', cb1: '₹0', cb2: 'లక్షలు ఆదా', ct0: 'ఇప్పుడు అదే ఇంటిని ముందు 3Dలో కడతాం.', ct1: 'అదే గోడ జరపండి. ఖర్చేమీ లేదు.', ct2: 'ఆ తర్వాత ఒక్కసారే కట్టండి, కోరుకున్నట్టే.', sl: 'గోడను జరపండి',
   hh: 'మీకు ఏం వస్తుందో చూడండి', hn1: 'విహాన్ విల్లా', hn2: 'లక్ష్మీ నివాసం', hn3: 'అన్విక హైట్స్', ho1: 'సింగిల్ ఫ్లోర్', ho2: 'G+1', ho3: 'G+2', hf1: '4 బెడ్‌రూమ్‌లు, 5 ఎలివేషన్లు', hf2: '2 బెడ్‌రూమ్‌లు, 5 ఎలివేషన్లు', hf3: '6 బెడ్‌రూమ్‌లు, 5 ఎలివేషన్లు', open: 'ఈ ఇల్లు తెరవండి',
   w: 'మీ ఇంటికి సొంత వెబ్ పేజీ.', w1: 'మీరు ప్లాన్ పంపుతారు', w1p: 'WhatsAppలో ఫోటో లేదా PDF', w2: 'మేం 3Dలో కడతాం', w2p: 'గదులు, ఎలివేషన్, మీ వీధి', w3: 'మీరు మార్చుకుంటారు', w3p: 'రంగులు, ఇంటీరియర్, ఎలివేషన్', w4: 'మీ బిల్డర్‌కి ఇస్తారు', w4p: 'ఫైనల్ ప్లాన్ డౌన్‌లోడ్ చేసి, పని మొదలుపెట్టండి',
-  p: 'ధరలు', a0: '₹9,999', a1: '₹19,999', a2: '₹79,999', p1: 'సింగిల్ ఫ్లోర్', p2: 'డూప్లెక్స్', p3: 'బిల్డర్ ప్యాక్, 5 ఇళ్ళు', p1p: '3D ఇల్లు, లోపల నడక, రంగులు, ఫ్లోరింగ్, 2 ఎలివేషన్లు', p2p: 'రెండు ఫ్లోర్లు, లోపల, బయట, 3 ఎలివేషన్లు, మీ వీధి', p3p: 'ప్రతి క్లయింట్‌కి విడిగా పేజీ, మీ కంపెనీ పేరుతో', pb: 'WhatsAppలో మొదలుపెట్టండి',
+  p: 'ధరలు', g0: 'గ్రౌండ్ ఫ్లోర్', p1: 'బేసిక్', p2: 'కస్టమ్', p3: 'ప్రీమియం', p1p: 'మీ ప్లాన్ 3D ఇల్లుగా, సొంత వెబ్ పేజీలో. ప్రతి గదిలో నడిచి చూడండి. చూడటానికి మాత్రమే.', p2p: 'బేసిక్‌లో ఉన్నవన్నీ, పైగా మీరే మార్చుకోవచ్చు: ఎలివేషన్, రంగులు, తలుపులు, ఫ్లోరింగ్. మీ వీధి, బిల్డర్‌కి PDF కూడా.', p3p: 'కస్టమ్‌లో ఉన్నవన్నీ, నిజమైన ఇల్లులా కనిపించే వెలుతురు, మెటీరియల్స్, పూర్తి వీడియో. ఫోటోలు: శాంపిల్ G+1 ఇల్లు.', pb: 'WhatsAppలో మొదలుపెట్టండి',
   k: 'మీ ప్లాన్ చూపించండి.', k1: 'మీ పేరు', k2: 'ఊరు', k3: 'కట్టేది', o1: 'సింగిల్ ఫ్లోర్ ఇల్లు', o2: 'డూప్లెక్స్ (G+1)', o3: 'నా క్లయింట్ల ఇళ్ళు', o4: 'G+2 ఇల్లు', k4: 'వివరాలు (ఐచ్ఛికం)', k5: 'WhatsApp తెరవండి', kp: 'మీ మెసేజ్ సిద్ధంగా ఉంటుంది. అక్కడ ప్లాన్ జత చేసి పంపండి.',
   word: 'Design My 3D Home', ftx: 'చూడండి. మార్చుకోండి. ఆ తర్వాత కట్టండి.', up: 'మళ్ళీ పైకి',
   cb: 'అన్ని ఇళ్ళు', sv: 'ప్లాన్ సేవ్ చేయండి', lv: 'ఫ్లోర్', rf: 'పైకప్పు తీయండి', v2: '3D ఇల్లు', v3: 'లోపల నడవండి', v5: 'వీధి', mr: 'గదులు', mw: 'గోడలు', mf: 'టైల్స్',
@@ -23,8 +25,8 @@ const TE = {
 };
 const EN = { l0: 'Ground', l1: 'First', l2: 'Second', tp1: 'Push the round button to walk. Drag the view to look around.', tp2: 'Arrow keys to walk. Drag to look around.', y1: 'Your home', yn: "#'s home", tour: 'Play the tour', halt: 'Stop', copied: 'Link copied', picks: 'Your choices go with the message: ', facing: '# facing', seeit: 'See the home I changed:' };
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement, body = document.body;
-$$('[data-t]').forEach(e => EN[e.dataset.t] = e.innerHTML.replace(/<br>/g, '|'));
-let lang = 'en', H = null; const tr = k => (lang === 'te' ? TE : EN)[k] ?? k;
+$$('[data-t]').forEach(e => EN[e.dataset.t] = e.innerHTML.replace(/<br>/g, '|')); PRICE.forEach((p, i) => { TE['a' + i] = p[0]; });
+let lang = 'en', H = null, level = 0; /* level: floors picked in the prices */ const tr = k => (lang === 'te' ? TE : EN)[k] ?? k;
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { } };
 function put(e) {
   const t = tr(e.dataset.t); if (!e.classList.contains('bk')) { e.textContent = t.replace(/\|/g, ' '); return; }
@@ -36,7 +38,7 @@ function setLang(l) { lang = l; root.lang = l; $$('[data-t]').forEach(put); cons
 const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`, val = i => $('#' + i).value.trim();
 function links() {
   const te = lang === 'te', hi = te ? 'నమస్తే, నా 2D ప్లాన్‌ని 3D ఇల్లుగా చూడాలనుకుంటున్నాను.' : 'Hello, I want to see my 2D plan as a 3D home.';
-  $$('a.wa').forEach(a => a.href = wa(a.dataset.plan ? `${hi}\n${te ? 'ప్యాకేజీ' : 'Package'}: ${a.dataset.plan}` : hi));
+  $$('a.wa').forEach(a => { const i = a.dataset.plan; a.href = wa(i ? `${hi}\n${te ? 'ప్యాకేజీ' : 'Package'}: ${tr('p' + (+i + 1))}, ${[tr('g0'), 'G+1', 'G+2'][level]}, ${PRICE[i][level]}` : hi); });
   const L = te ? ['పేరు', 'ఊరు', 'కడుతున్నది', 'వివరాలు'] : ['Name', 'Town', 'Building', 'Notes'];
   $('#send').href = wa([hi, '', ...[[L[0], val('fn')], [L[1], val('ft')], [L[2], $('#fh').selectedOptions[0].textContent], [L[3], val('fm')], [te ? 'నచ్చినవి' : 'My choices', picks()]].filter(r => r[1]).map(r => r.join(': '))].join('\n')); $('#picks').hidden = !picks(); $('#picks').textContent = tr('picks') + picks();
 }
@@ -92,10 +94,15 @@ const CH = {
   how: [{ base: [255, 255, 255], grid: '#1d3fd8', shade: '#33406e' },
     ['how', 330, [0, [120, { ...PH_, bc: .16, eye: [6, 40, 26], at: [0, 0, 0] }]], [.2, [120, { ...PH_, bc: .16, eye: [6, 40, 26], at: [0, 0, 0] }]], [.46, [120, { ...PH_, eye: [14, 26, 32], at: [0, .5, 0] }]], [.78, [120, { ...PH_, eye: [20, 21, 32], at: [0, .5, 0] }]], [1, [120, { ...PH_, eye: [2, 34, 32], at: [0, .5, 0] }]]]],
   price: [{},
-    ['price', 300, [0, [60, { ...SHOW, bs: 1, eye: [13, 8.5, 26], at: [0, 1.2, 1], fov: 44, oy: 0, my: .02, far: 1.9 }]], [.26, [60, { ...SHOW, bs: 1, eye: [8, 8, 28], at: [0, 1.2, 1], fov: 44, oy: 0, my: .02, far: 1.9 }]], [.42, { ...SHOW, bs: 1, eye: [13, 8.5, 28], at: [0, 3.3, 1], fov: 49, oy: 0, my: .02, far: 1.9 }], [.6, { ...SHOW, eye: [8, 8, 30], at: [0, 3.3, 1], fov: 49, oy: 0, my: .02, far: 1.9 }], [.8, [-120, { ...SHOW, row: 1, p: { far: 3 }, eye: [6, 15, 46], at: [0, 0, 0], fov: 35, oy: 0, my: .02, far: 1.9 }]], [1, [-120, { ...SHOW, row: 1, p: { far: 3 }, eye: [0, 15, 47], at: [0, 0, 0], fov: 35, oy: 0, my: .02, far: 1.9 }]]]],
+    ['price', 300, [0, () => offer(0)], [.07, () => offer(0)], [.27, () => offer(1)], [.38, () => offer(2)], [1, () => offer(3)]]],
   contact: [{}, ['contact', 50, [0, 'evening']]],
   foot: [{}, ['foot', 110, [0, [-190, { ...SHOW, eye: [-9, 17, 26], at: [-6, 1, 0], fov: 36, p: { far: 2.7 }, lg: 0, lr: .3 }]], [.85, [-190, { ...SHOW, eye: [-8, 12, 27], at: [1, 2.6, 0], fov: 34, lg: 1, lr: .15, oy: -.1, p: { far: 2.3 } }]]]]
 };
+/* the prices: the home of the floor picked. The ground floor home first shows its rooms, then closes */
+function offer(k) {
+  if (!k && level) k = 1; const x = [60, 0, -60][level], y = [1.2, 2.6, 4][level], f = [44, 49, 56][level];
+  return { main: TYPES[level], ...at(x, { ...SHOW, bs: 1, bg: 1, up: k ? 1 : 0, eye: [[9, 17, 21], [13, 8.5, 27], [13, 8.5, 27], [7, 8.5, 30]][k], at: [0, k ? y : .8, 1], fov: (k ? f : 42) * (tall() ? 1 : 1.16), oy: -.03, my: .07, far: 2.6, p: { far: 2.15 } }) };
+}
 /* the visitor's own evening: the kind of home they pick, on a street, with their name on the wall */
 const TYPES = ['single', 'duplex', 'g2', 'duplex']; let rebuilt = 1;
 function evening() {
@@ -138,7 +145,7 @@ let was_ = '';
 function layout() {
   const h = chs[0].pin.offsetHeight, k = innerWidth + 'x' + h; if (k === was_ && !cl) return; was_ = k; // the phone's address bar sliding away changes nothing here
   P = h; const u = P / 100;
-  for (const c of chs) { c.top = c.e.offsetTop; c.end = c.top + c.e.offsetHeight - P; let y = c.top; c.keys = []; for (const s of c.steps) { s.top = y; s.h = s.vh * u; y += s.h; for (const [q, o, lin] of s.k) c.keys.push({ y: s.top + q * s.h, f: o === 'hero' ? () => hero(ht) : o === 'evening' ? evening : 0, s: Array.isArray(o) ? at(...o) : typeof o === 'object' ? st(o) : 0, lin }); } }
+  for (const c of chs) { c.top = c.e.offsetTop; c.end = c.top + c.e.offsetHeight - P; let y = c.top; c.keys = []; for (const s of c.steps) { s.top = y; s.h = s.vh * u; y += s.h; for (const [q, o, lin] of s.k) c.keys.push({ y: s.top + q * s.h, f: o === 'hero' ? () => hero(ht) : o === 'evening' ? evening : typeof o === 'function' ? o : 0, s: Array.isArray(o) ? at(...o) : typeof o === 'object' ? st(o) : 0, lin }); } }
   if (wasTall !== tall()) { wasTall = tall(); words(); if (cl && cl.intro < 0) go(cl.tab); }
   if (H && gl.parentNode !== body) measure(); fit();
 }
@@ -147,17 +154,31 @@ function measure() { const z = gl.parentNode, n = z.clientWidth + 'x' + z.client
 function fit() { for (const e of $$('.bk')) { e.style.fontSize = ''; const w = Math.max(...[...e.querySelectorAll('.ln>span')].map(x => x.offsetWidth)), W = e.clientWidth; if (W && w > W) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * W / w * .985 + 'px'; } }
 function stateAt(c, y) {
   const K = c.keys; let i = 0; while (i < K.length - 1 && K[i + 1].y <= y) i++; const a = K[i], b = K[i + 1], A = a.f ? a.f() : a.s; if (!b || y <= a.y) return { ...A };
-  const t = clamp((y - a.y) / (b.y - a.y)); const e = b.lin || a.lin ? t : ease(t), o = lerp(A, b.s, e); return A.inside === 1 && b.s.inside === 1 ? turn(o, A, b.s, e) : o;
+  const t = clamp((y - a.y) / (b.y - a.y)); const e = b.lin || a.lin ? t : ease(t), B = b.s || b.f(), o = lerp(A, B, e); return A.inside === 1 && B.inside === 1 ? turn(o, A, B, e) : o;
 }
 /* what is said and which controls show at this point of a chapter */
+/* Premium shows real renders, one after another. They load only when the prices come near */
+const reels = $$('.real img'); let filmI = 0, filmT = 0;
+function film(i) {
+  if (i && !reels[0].src) reels[0].src = reels[0].dataset.src;
+  if (i === 2 && !filmT && !calm) {
+    reels.forEach(e => { if (!e.src) e.src = e.dataset.src; });
+    filmT = setInterval(() => { if (sec !== 'price') return; const n = (filmI + 1) % reels.length; if (!reels[n].naturalWidth) return; filmI = n; reels.forEach((e, j) => e.classList.toggle('on', j === n)); }, 2600);
+  }
+  if (i !== 2 && filmT) { clearInterval(filmT); filmT = 0; }
+}
+function floors(v) {
+  level = v; PRICE.forEach((p, i) => { EN['a' + i] = TE['a' + i] = p[v]; put($(`[data-t=a${i}]`)); }); $$('.plans em').forEach((e, i) => { e.textContent = PRICE[i][v]; }); mark($('#lvl'), b => +b.dataset.f === v);
+  if (!kind) $('#fh').selectedIndex = v; links(); words(); fit(); if (H) H.dirty();
+}
 let howI = -1;
 function look(c, y) {
   let s = c.steps[0]; for (const k of c.steps) if (k.top - P * (k === c.steps[0] ? 0 : .06) <= y) s = k; const q = clamp((y - s.top) / s.h); let b = s.n, i = -1;
-  if (s.n === 'price') { i = q < .34 ? 0 : q < .7 ? 1 : 2; b = 'price' + i; }
+  if (s.n === 'price') { i = q < .34 ? 0 : q < .7 ? 1 : 2; b = 'price' + i; c.pin.classList.toggle('photo', i === 2); film(i); }
   if (s.n === 'how') { i = q < .2 ? 0 : q < .45 ? 1 : q < .76 ? 2 : 3; const w = q < .5 ? 0 : q < .6 ? 1 : q < .7 ? 2 : 0; if (w !== howI && H) { howI = w; H.home('court').style(['classic', 'white', 'stone'][w]); H.dirty(); } }
   if (s.n === 'a2' || s.n === 'a3') { const n = s.n === 'a3' ? 4 : Math.floor(q * 5.4); c.pin.querySelectorAll('.bill').forEach(l => [...l.children].forEach((e, j) => e.classList.toggle('on', j < n))); }
   if (s.n === 'hero' && q > .55 || s.n === 'foot' && q < .1) b = '';
-  if (s !== c.now) { c.now = s; c.steps.forEach(k => k.dock?.classList.toggle('on', k === s)); c.pin.querySelectorAll('.pickh button').forEach(e => e.setAttribute('aria-pressed', 'h-' + e.dataset.h === s.n)); }
+  if (s !== c.now) { c.now = s; c.steps.forEach(k => k.dock?.classList.toggle('on', k === s)); c.pin.querySelectorAll('.pickh [data-h]').forEach(e => e.setAttribute('aria-pressed', 'h-' + e.dataset.h === s.n)); }
   if (i >= 0 && i !== c.i) { c.i = i; s.dock.querySelectorAll('li,article').forEach((e, j) => e.classList.toggle('on', j === i)); }
   if (b !== c.b) { c.bks[c.b]?.classList.remove('on'); c.b = b; c.bks[b]?.classList.add('on'); }
   return s;
@@ -204,7 +225,7 @@ $('#mv').addEventListener('input', () => { held = 1; });
 
 /* ---- choices. Every tap shows at once ---- */
 const WALL = [['#1f6f68', 'Peacock'], ['#e0a02c', 'Turmeric'], ['#b4553f', 'Brick'], ['#8fa9bf', 'Sky'], ['#efece4', 'White'], ['#7c8f5c', 'Leaf']], OUT = [['#f4f3ef', 'White'], ['#f3dfb4', 'Sandal'], ['#c9d6c6', 'Sage'], ['#e2b39a', 'Peach'], ['#a9b7c4', 'Blue grey']], TILE = ['marble', 'wood', 'oxide', 'slate', 'athan'], FACE = ['modern', 'classic', 'stone', 'brick', 'arch'];
-let cl = null, tapped = 0, cyc = 0; const curId = () => cl ? cl.id : sec.startsWith('h-') ? sec.slice(2) : 'duplex', cur = () => H?.home(curId());
+let cl = null, tapped = 0, cyc = 0; const curId = () => cl ? cl.id : sec.startsWith('h-') ? sec.slice(2) : sec === 'price' ? TYPES[level] : 'duplex', cur = () => H?.home(curId());
 const mark = (box, f) => [...box.children].forEach(x => x.setAttribute('aria-pressed', !!f(x))), mark2 = (k, v) => $$(`[data-k=${k}]`).forEach(b => mark(b, x => (x.dataset.v ?? x.dataset.c) === v));
 const sync = () => { const p = cur()?.pick; if (p) { mark2('wall', p.wall); mark2('out', p.out); mark2('floor', p.floor); mark2('style', p.style); } };
 const ACT = { wall: v => cur().wall(v), out: v => cur().outside(v), floor: v => cur().floor(v), style: v => cur().style(v), face: v => { sun.face = v; sun.on = 1; sun.told = 1; mark2('face', v); } };
@@ -214,7 +235,7 @@ $$('[data-k]').forEach(box => box.addEventListener('click', e => { const b = e.t
 /* until someone taps, the choices change on their own so the visitor sees what can change */
 function demo(dt) {
   if (calm || window.D3_TEST) return; if (act.n === 'before' && !held) { wig += dt * 1.5; $('#mv').value = mvv() * 140; }
-  if (tapped || !(['inside', 'elev'].includes(sec) || sec.startsWith('h-'))) return; if ((cyc -= dt) > 0) return; cyc = 1.9;
+  if (tapped || !(['inside', 'elev'].includes(sec) || sec.startsWith('h-') || sec === 'price' && act.i === 1)) return; if ((cyc -= dt) > 0) return; cyc = 1.9;
   const p = cur().pick, nx = (L, v) => L[(L.indexOf(v) + 1) % L.length]; if (sec === 'inside') { demo.f = !demo.f; demo.f ? choose('wall', nx(WALL.map(w => w[0]), p.wall)) : choose('floor', nx(TILE, p.floor)); } else choose('style', nx(FACE, p.style));
 }
 
@@ -341,7 +362,8 @@ const jump = (n, q = 0) => { for (const c of chs) for (const s of c.steps) if (s
 const TO = { top: ['hero'], homes: ['h-single'], price: ['price'], contact: ['contact'] };
 $$('a[href^="#"]').forEach(a => { const t = TO[a.getAttribute('href').slice(1)]; if (t && a.id !== 'cback') a.addEventListener('click', e => { e.preventDefault(); jump(...t); }); });
 $$('.plans button').forEach(b => b.addEventListener('click', () => jump('price', [0, .5, .92][b.dataset.i])));
-$$('.pickh button').forEach(b => b.addEventListener('click', () => { tapped = 0; jump('h-' + b.dataset.h, b.dataset.h === 'single' ? 0 : .3); }));
+$$('#lvl button').forEach(b => b.addEventListener('click', () => { floors(+b.dataset.f); navigator.vibrate?.(8); }));
+$$('.pickh [data-h]').forEach(b => b.addEventListener('click', () => { tapped = 0; jump('h-' + b.dataset.h, b.dataset.h === 'single' ? 0 : .3); }));
 
 /* ---- start ---- */
 setLang(store('d3-lang') === 'te' ? 'te' : 'en'); addEventListener('resize', layout); layout(); chs.forEach(c => look(c, c.top)); tip(); hours();
