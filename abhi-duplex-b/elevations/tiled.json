@@ -1,0 +1,29 @@
+{
+ "id": "tiled",
+ "n": "South Indian tiled",
+ "d": "Sloping clay tiles, gable and timber posts",
+ "group": "classic",
+ "main": "plaster",
+ "second": "plaster",
+ "accent": "rooft",
+ "gate": "bars",
+ "ops": [
+  {"op": "band", "mat": "trim", "z": [-8, 1], "o": [-1, 4]},
+  {"op": "soffit", "mat": "wood"},
+  {"op": "tiles", "over": "roof", "out": 12, "inn": 30, "rise": 38},
+  {"op": "tiles", "over": "tower"},
+  {"op": "clad", "mat": "trim", "f": "all", "u": ["-9999", "9999"], "z": ["G", "12"], "d": 1.6},
+  {"op": "windows", "mat": "trim", "w": 3.5, "o": 3.4, "kind": "frame"},
+  {"op": "pilasters", "mat": "trim", "at": "corners", "w": 8},
+  {"op": "parapet", "front": "none", "side": "none", "balcony": "slat"}
+ ],
+ "sch": [
+  ["Lime white", "#f7f2e6", "#f3e3c3", "#c2603a", "#6b3d22"],
+  ["Haldi yellow", "#eec56d", "#f5e3b5", "#b9553a", "#6b3d22"],
+  ["Chettinad pink", "#e9b9a4", "#f4ddcf", "#a94c35", "#5a3422"],
+  ["Leaf green", "#b9c89d", "#e6ead4", "#b9583a", "#4e3b26"],
+  ["Sky blue", "#b5cfd9", "#e4eef0", "#b45a3e", "#4e3b2a"],
+  ["Laterite", "#c88663", "#f0ddc8", "#9c4a32", "#4a2c1c"]
+ ],
+ "parts": [["Main walls", "Textured exterior plaster with emulsion", "main"], ["Walls under the porch and second panels", "Textured exterior plaster with emulsion", "second"], ["Feature panels", "Clay roof tiles on battens", "accent"], ["Sloping roof edge", "Clay tiles on battens over a sloping slab or steel frame", "trim"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"], ["Flat columns", "Plaster or GRC moulding", "trim"], ["Terrace and balcony edge", "Level timber-look slats on steel posts", "trim"]]
+}

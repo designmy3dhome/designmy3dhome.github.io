@@ -1,0 +1,30 @@
+{
+ "id": "fins",
+ "n": "Timber fins",
+ "d": "Tall vertical fins and a slatted terrace rail",
+ "group": "classic",
+ "main": "plaster",
+ "second": "paint",
+ "accent": "wood",
+ "gate": "bars",
+ "ops": [
+  {"op": "band", "mat": "trim", "z": [-7, 2], "o": [-1, 3]},
+  {"op": "soffit", "mat": "wood"},
+  {"op": "parapet", "front": "slat", "side": "slat"},
+  {"op": "fins", "mat": "accent", "u": ["s0", "s1"], "z": ["G", "R+44"], "step": 8, "w": 2.4, "o": [0, 4]},
+  {"op": "clad", "mat": "second", "u": ["m0", "m1"], "z": ["G", "30"], "d": 1},
+  {"op": "screens", "mat": "accent", "dir": "v", "step": 6, "w": 1.8, "o": [1.4, 3.6], "vents": false},
+  {"op": "plate", "mat": "trim", "over": "tower", "t": 6, "o": [8, 14, 14]},
+  {"op": "wash", "u": ["m0", "m1"], "z": "C", "h": 80},
+  {"op": "fins", "f": "road", "mat": "accent", "u": ["D0+(D1-D0)*.56", "D0+(D1-D0)*.64"], "z": ["P", "R"], "step": 8, "w": 2.4, "o": [0, 4]}
+ ],
+ "sch": [
+  ["Cream and teak", "#efe6d3", "#d8c7a5", "#9a5c30", "#6b4a30"],
+  ["White and walnut", "#f6f4ef", "#cfcac0", "#5e3a24", "#3a2c22"],
+  ["Clay", "#d9a886", "#c08561", "#7a4427", "#5d3a28"],
+  ["Stone grey", "#bfc0bc", "#8d908e", "#a87445", "#45484a"],
+  ["Olive", "#d9d8bd", "#969a6d", "#8a5a33", "#53563c"],
+  ["Charcoal", "#5a5d60", "#46494c", "#c08048", "#d8d4cc"]
+ ],
+ "parts": [["Main walls", "Textured exterior plaster with emulsion", "main"], ["Walls under the porch and second panels", "Smooth exterior emulsion on plaster", "second"], ["Feature panels", "Timber-look WPC or aluminium boards", "accent"], ["Terrace and balcony edge", "Level timber-look slats on steel posts", "accent"], ["Blades", "Aluminium or WPC sections on a hidden frame", "accent"], ["Blades in front of the windows", "Powder-coated aluminium sections, openable for cleaning", "accent"], ["Roof plate over the stair", "RCC or metal frame, exterior emulsion", "trim"]]
+}

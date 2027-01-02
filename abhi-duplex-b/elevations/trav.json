@@ -1,0 +1,36 @@
+{
+ "id": "trav",
+ "n": "Travertine villa",
+ "d": "Travertine slabs, bronze fins and a deep floating roof",
+ "group": "modern",
+ "main": "trav",
+ "second": "trav",
+ "accent": "slab",
+ "gate": "slats",
+ "gateMat": "trim",
+ "wood": "#8c5d38",
+ "shelter": "second",
+ "ops": [
+  {"op": "clad", "mat": "accent", "f": "all", "u": ["-9999", "9999"], "z": ["G", "P"], "d": 2.6},
+  {"op": "band", "mat": "trim", "z": [4, 6.5], "o": [-1, 4]},
+  {"op": "band", "mat": "main", "z": [-8, 4], "o": [-1, 3]},
+  {"op": "soffit", "mat": "wood"},
+  {"op": "parapet", "front": "fless", "side": "low", "balcony": "fless"},
+  {"op": "clad", "mat": "main", "u": ["m0", "m1"], "z": ["P", "R"], "d": 2},
+  {"op": "fins", "mat": "metal", "u": ["s0", "s1"], "z": ["P+36", "C"], "step": 6.2, "w": 1.3, "o": [2, 5]},
+  {"op": "windows", "mat": "trim", "w": 3, "o": 5, "kind": "frame"},
+  {"op": "plate", "mat": "trim", "under": "wood", "over": "tower", "t": 8, "o": [18, 34, 30], "led": 1},
+  {"op": "wash", "u": ["m0", "m1"], "z": "C", "h": 80},
+  {"op": "wash", "u": ["m0", "m1"], "z": "P", "h": 70, "dir": "up"},
+  {"op": "fence", "mat": "trim"}
+ ],
+ "sch": [
+  ["Classic travertine", "#e2d2b8", "#cdb998", "#4a3a2c", "#6e5236"],
+  ["Silver travertine", "#d3cfc6", "#b3aea4", "#3f4245", "#4b4a48"],
+  ["Walnut travertine", "#cbb08d", "#ad8e69", "#3e2e23", "#5a3e28"],
+  ["Ivory", "#eee4d1", "#dccbae", "#5a4a3b", "#8a6b45"],
+  ["Honey", "#dfc08f", "#c4a068", "#4a3622", "#6b4a26"],
+  ["Warm grey", "#c8c0b4", "#a69d90", "#38342f", "#55483b"]
+ ],
+ "parts": [["Main walls", "Travertine or travertine-look slab 4 × 2 ft", "main"], ["Walls under the porch and second panels", "Travertine or travertine-look slab 4 × 2 ft", "second"], ["Feature panels", "Porcelain or sintered slab 4 × 8 ft, mechanically fixed", "accent"], ["Terrace and balcony edge", "Frameless 12 mm toughened glass in a base channel", "trim"], ["Blades", "Aluminium or WPC sections on a hidden frame", "trim"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"], ["Roof plate over the stair", "RCC or metal frame, exterior emulsion", "trim"]]
+}

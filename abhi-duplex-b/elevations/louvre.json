@@ -1,0 +1,32 @@
+{
+ "id": "louvre",
+ "n": "Glass and louvre",
+ "d": "Dark metal louvres with glass rails",
+ "group": "classic",
+ "main": "conc",
+ "second": "conc",
+ "accent": "paint",
+ "gate": "bars",
+ "ops": [
+  {"op": "band", "mat": "trim", "z": [-8, 3], "o": [-1, 4]},
+  {"op": "soffit", "mat": "wood"},
+  {"op": "parapet", "front": "glass", "side": "rods"},
+  {"op": "fins", "mat": "metal", "dir": "h", "u": ["s0", "s1"], "z": ["G+6", "R+40"], "step": 6, "w": 2.2, "o": [1, 4]},
+  {"op": "box", "mat": "metal", "u": ["s0-2", "s0"], "z": ["G", "R+42"], "o": [0, 5]},
+  {"op": "box", "mat": "metal", "u": ["s1", "s1+2"], "z": ["G", "R+42"], "o": [0, 5]},
+  {"op": "clad", "mat": "accent", "u": ["m0", "m0+(m1-m0)*.3"], "z": ["G", "R+40"], "d": 1.6},
+  {"op": "screens", "mat": "metal", "dir": "h", "step": 5, "w": 1.6, "o": [1, 3], "vents": false},
+  {"op": "windows", "mat": "metal", "w": 2, "o": 3, "kind": "frame"},
+  {"op": "plate", "mat": "trim", "over": "tower", "t": 4, "o": [8, 14, 14], "led": 1},
+  {"op": "wash", "u": ["m0", "m1"], "z": "C", "h": 80}
+ ],
+ "sch": [
+  ["Concrete and black", "#d6d5d1", "#a9aaa8", "#b0613a", "#26282b"],
+  ["White and graphite", "#f3f3f1", "#c6c9ca", "#5b6166", "#36393d"],
+  ["Warm concrete", "#d6c8b4", "#b6a58c", "#8a4f31", "#3a302a"],
+  ["Bronze", "#e6e0d5", "#b9aa95", "#7a5a3a", "#5a4532"],
+  ["Deep teal", "#e5e8e6", "#9fb1b0", "#1f5a5e", "#22363a"],
+  ["Corten", "#c9c6bf", "#8e8d89", "#a5502c", "#4b2f22"]
+ ],
+ "parts": [["Main walls", "Fair-faced concrete finish, sealed", "main"], ["Walls under the porch and second panels", "Fair-faced concrete finish, sealed", "second"], ["Feature panels", "Smooth exterior emulsion on plaster", "accent"], ["Terrace and balcony edge", "12 mm toughened glass with a metal rail", "trim"], ["Blades", "Aluminium or WPC sections on a hidden frame", "trim"], ["Blades in front of the windows", "Powder-coated aluminium sections, openable for cleaning", "trim"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"], ["Roof plate over the stair", "RCC or metal frame, exterior emulsion", "trim"]]
+}

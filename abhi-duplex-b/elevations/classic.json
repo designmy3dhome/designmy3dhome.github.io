@@ -1,0 +1,30 @@
+{
+ "id": "classic",
+ "n": "Classical",
+ "d": "Pilasters, cornices and a balustrade",
+ "group": "classic",
+ "main": "paint",
+ "second": "paint",
+ "accent": "paint",
+ "gate": "bars",
+ "ops": [
+  {"op": "band", "mat": "trim", "z": [-13, -8], "o": [-1, 1.5]},
+  {"op": "band", "mat": "trim", "z": [-8, -3], "o": [-1, 3]},
+  {"op": "band", "mat": "trim", "z": [-3, 2], "o": [-1, 5]},
+  {"op": "soffit", "mat": "white"},
+  {"op": "parapet", "front": "baluster", "side": "baluster"},
+  {"op": "pilasters", "mat": "accent", "at": "corners"},
+  {"op": "pediment", "f": "F"},
+  {"op": "windows", "mat": "trim", "w": 5, "o": 3, "kind": "frame", "key": 1, "f": "all"},
+  {"op": "clad", "mat": "trim", "f": "all", "u": ["-9999", "9999"], "z": ["G", "10"], "d": 2}
+ ],
+ "sch": [
+  ["Ivory and white", "#eadfc6", "#f6f0e2", "#fbf8f1", "#ffffff"],
+  ["Butter", "#f0d795", "#f8eccb", "#fdf8ea", "#ffffff"],
+  ["Dove grey", "#c4c7c8", "#e4e5e4", "#f7f7f5", "#ffffff"],
+  ["Rose", "#e6bfb0", "#f4e0d8", "#fbf5f0", "#fffdfa"],
+  ["Sage", "#bccab0", "#e2e8d9", "#f6f7f1", "#ffffff"],
+  ["White and gold", "#f8f5ee", "#fbfaf6", "#d9b565", "#cda24a"]
+ ],
+ "parts": [["Main walls", "Smooth exterior emulsion on plaster", "main"], ["Walls under the porch and second panels", "Smooth exterior emulsion on plaster", "second"], ["Feature panels", "Smooth exterior emulsion on plaster", "accent"], ["Terrace and balcony edge", "Cast balusters with a moulded rail", "main"], ["Flat columns", "Plaster or GRC moulding", "accent"], ["Triangle over the front", "Masonry or GRC with plaster mouldings", "trim"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"]]
+}

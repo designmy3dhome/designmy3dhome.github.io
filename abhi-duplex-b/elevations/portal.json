@@ -1,0 +1,39 @@
+{
+ "id": "portal",
+ "n": "Luxe portal",
+ "d": "Full-height white portal, dark slabs, walnut fluting and light lines",
+ "group": "modern",
+ "main": "paint",
+ "second": "slab",
+ "accent": "flute",
+ "gate": "slats",
+ "shelter": "second",
+ "fence": 1,
+ "ops": [
+  {"op": "band", "mat": "main", "z": [-8, 8], "o": [-1, 4]},
+  {"op": "soffit", "mat": "wood"},
+  {"op": "parapet", "front": "fless", "side": "low", "balcony": "fless"},
+  {"op": "frame", "mat": "main", "u": ["m0+9", "m1-9"], "z": ["G", "R+44"], "w": 11, "o": [-14, 6]},
+  {"op": "clad", "mat": "second", "u": ["m0+9", "m1-9"], "z": ["G", "R"], "d": 1.6},
+  {"op": "clad", "mat": "second", "tower": 1, "u": ["m0", "m1"], "z": ["R+8", "R+44"], "d": 1.6},
+  {"op": "clad", "mat": "accent", "u": ["s0", "s1"], "z": ["G", "R"], "d": 2.6},
+  {"op": "clad", "mat": "accent", "tower": 1, "u": ["s0", "s1"], "z": ["R+8", "R+44"], "d": 2.6},
+  {"op": "windows", "mat": "metal", "w": 2, "o": 2.6, "kind": "frame"},
+  {"op": "led", "u": ["m0+9.4", "m0+10.4"], "z": ["G", "R+44"], "o": 3},
+  {"op": "led", "u": ["m0+9.4", "m1-9.4"], "z": ["R+42.8", "R+44"], "o": 3},
+  {"op": "led", "u": ["s0-1", "s0"], "z": ["G", "R"], "o": 3},
+  {"op": "wash", "u": ["m0+10", "m1-10"], "z": "C", "h": 86},
+  {"op": "wash", "u": ["m0+10", "m1-10"], "z": "G", "h": 60, "dir": "up"},
+  {"op": "clad", "f": "road", "mat": "accent", "u": ["D0+(D1-D0)*.58", "D0+(D1-D0)*.66"], "z": ["P", "C"], "d": 2},
+  {"op": "fence", "mat": "trim"}
+ ],
+ "sch": [
+  ["White and walnut", "#f3f1ec", "#4a4d52", "#7a4e30", "#1f2124"],
+  ["Ivory and bronze", "#ece3d2", "#5b4a3c", "#8a6239", "#2b2420"],
+  ["Pearl and oak", "#e4e5e3", "#6b7176", "#b08452", "#2c2f33"],
+  ["White and graphite", "#f5f5f3", "#33363b", "#5a5e63", "#17191b"],
+  ["Sand and teak", "#e3d5bd", "#6d5a47", "#9a5f33", "#33281f"],
+  ["White and forest", "#f2f1ea", "#33463f", "#8a5b38", "#1c2421"]
+ ],
+ "parts": [["Main walls", "Smooth exterior emulsion on plaster", "main"], ["Walls under the porch and second panels", "Porcelain or sintered slab 4 × 8 ft, mechanically fixed", "second"], ["Feature panels", "Fluted WPC, GRC or aluminium panel", "accent"], ["Terrace and balcony edge", "Frameless 12 mm toughened glass in a base channel", "trim"], ["Portal frame", "RCC or masonry, smooth exterior emulsion", "main"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"], ["Light lines", "Recessed aluminium LED profile, 3000 K, outdoor rated", "trim"]]
+}

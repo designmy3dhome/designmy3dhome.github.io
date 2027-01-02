@@ -1,0 +1,30 @@
+{
+ "id": "stone",
+ "n": "Stone cladding",
+ "d": "Stacked stone bays under a floating roof",
+ "group": "classic",
+ "main": "paint",
+ "second": "paint",
+ "accent": "stone",
+ "gate": "bars",
+ "ops": [
+  {"op": "band", "mat": "trim", "z": [-9, 2], "o": [-1, 5]},
+  {"op": "soffit", "mat": "wood"},
+  {"op": "parapet", "front": "glass", "side": "glass"},
+  {"op": "clad", "mat": "accent", "u": ["m0", "m0+(m1-m0)*.38"], "z": ["G", "R+40"], "d": 3},
+  {"op": "clad", "mat": "accent", "u": ["s0", "s1"], "z": ["G", "C"], "d": 3},
+  {"op": "windows", "mat": "trim", "w": 3, "o": 5, "kind": "frame"},
+  {"op": "plate", "mat": "trim", "under": "second", "over": "tower", "t": 7, "o": [10, 22, 18], "led": 1},
+  {"op": "wash", "u": ["m0", "m1"], "z": "C", "h": 86},
+  {"op": "clad", "f": "road", "mat": "accent", "u": ["D0+(D1-D0)*.56", "D0+(D1-D0)*.66"], "z": ["P", "C"], "d": 3}
+ ],
+ "sch": [
+  ["Honey stone", "#f1eadc", "#d9c9a9", "#c7a676", "#6d5a42"],
+  ["Slate", "#eceeee", "#a9b0b4", "#6c767d", "#3b4146"],
+  ["Sandstone pink", "#f5ebe3", "#dcbba5", "#c9937a", "#7a5547"],
+  ["Ivory quartz", "#d7c8ae", "#bda988", "#efe7d6", "#6a5a45"],
+  ["Rust", "#efe6da", "#c9a98a", "#a5694a", "#4e3a30"],
+  ["Basalt", "#d3d4d2", "#8a8d8d", "#4e5255", "#c28b4c"]
+ ],
+ "parts": [["Main walls", "Smooth exterior emulsion on plaster", "main"], ["Walls under the porch and second panels", "Smooth exterior emulsion on plaster", "second"], ["Feature panels", "Natural stone cladding, 1 in thick", "accent"], ["Terrace and balcony edge", "12 mm toughened glass with a metal rail", "trim"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"], ["Roof plate over the stair", "RCC or metal frame, exterior emulsion", "trim"]]
+}

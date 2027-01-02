@@ -1,0 +1,37 @@
+{
+ "id": "perg",
+ "n": "Pergola deck",
+ "d": "Shifted stone and white volumes under a timber pergola",
+ "group": "modern",
+ "main": "paint",
+ "second": "slab",
+ "accent": "hwood",
+ "gate": "mixed",
+ "shelter": "main",
+ "fence": 1,
+ "ops": [
+  {"op": "band", "mat": "main", "z": [-8, 8], "o": [-1, 5]},
+  {"op": "soffit", "mat": "accent"},
+  {"op": "parapet", "front": "fless", "side": "low", "balcony": "fless"},
+  {"op": "clad", "mat": "second", "u": ["m0", "m0+(m1-m0)*.4"], "z": ["G", "R+40"], "d": 3},
+  {"op": "clad", "mat": "second", "u": ["s0+(s1-s0)*.4", "s1"], "z": ["G", "C"], "d": 2.6},
+  {"op": "clad", "mat": "accent", "tower": 1, "u": ["t0", "t1"], "z": ["R+8", "H"], "d": 2},
+  {"op": "clad", "mat": "accent", "floors": [2, 3], "u": ["m0+(m1-m0)*.4", "m1"], "z": ["Z1", "C"], "d": 1.8},
+  {"op": "windows", "mat": "metal", "w": 2, "o": 4, "kind": "frame"},
+  {"op": "pergola", "mat": "accent", "w": 150, "d": 140},
+  {"op": "led", "u": ["m0", "m1"], "z": ["C-1.2", "C"], "o": 4},
+  {"op": "wash", "u": ["m0", "m1"], "z": "C-1", "h": 90},
+  {"op": "wash", "u": ["m0", "m1"], "z": "G", "h": 90, "dir": "up"},
+  {"op": "clad", "f": "road", "mat": "second", "u": ["D0+(D1-D0)*.56", "D0+(D1-D0)*.66"], "z": ["P", "C"], "d": 2},
+  {"op": "fence", "mat": "trim"}
+ ],
+ "sch": [
+  ["White and teak", "#f4f2ed", "#8b8780", "#9a6538", "#3b3d40"],
+  ["Greige and oak", "#ddd3c4", "#756c62", "#b5834f", "#3a342e"],
+  ["White and slate", "#f3f4f3", "#59626a", "#8a5c38", "#25292d"],
+  ["Sandstone", "#ecdfca", "#b58f66", "#7f5231", "#4b382a"],
+  ["Soft grey", "#d6d8d8", "#6c7174", "#a5754a", "#2b2e30"],
+  ["Terracotta", "#f1e6d8", "#a8623f", "#7a4a2e", "#3e2a20"]
+ ],
+ "parts": [["Main walls", "Smooth exterior emulsion on plaster", "main"], ["Walls under the porch and second panels", "Porcelain or sintered slab 4 × 8 ft, mechanically fixed", "second"], ["Feature panels", "Timber-look WPC or aluminium boards, laid level", "accent"], ["Terrace and balcony edge", "Frameless 12 mm toughened glass in a base channel", "trim"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"], ["Pergola on the terrace", "Timber-look aluminium, 2 × 6 in rafters at 10 in centres", "accent"], ["Light lines", "Recessed aluminium LED profile, 3000 K, outdoor rated", "trim"]]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "frame",
+ "n": "Modern frame",
+ "d": "White box frame with timber cladding",
+ "group": "classic",
+ "main": "paint",
+ "second": "paint",
+ "accent": "panel",
+ "gate": "bars",
+ "ops": [
+  {"op": "band", "mat": "trim", "z": [-8, 0.6], "o": [-1, 1.5]},
+  {"op": "soffit", "mat": "white"},
+  {"op": "parapet", "front": "solid", "side": "solid"},
+  {"op": "clad", "mat": "accent", "u": ["m0+8", "m1-8"], "z": ["Z1-14", "R+40"], "d": 1.8},
+  {"op": "frame", "mat": "main", "u": ["m0+8", "W+2"], "z": ["Z1-14", "R+40"], "w": 12, "o": [-6, 6], "sill": 1},
+  {"op": "clad", "mat": "second", "u": ["m0+10", "m1-10"], "z": ["G+12", "Z1-24"], "d": 1.2},
+  {"op": "windows", "mat": "main", "w": 6, "o": 4, "kind": "frame"},
+  {"op": "wash", "u": ["m0+10", "m1-10"], "z": "Z1-24", "h": 80}
+ ],
+ "sch": [
+  ["Snow and teak", "#f4f1ea", "#8f9194", "#a86a3a", "#4a4d50"],
+  ["Sand and walnut", "#e6d6bb", "#b9a27c", "#6f452a", "#4b3a2d"],
+  ["Grey and oak", "#c9ccce", "#6f757a", "#c08a50", "#2f3235"],
+  ["Terracotta", "#f2e5d5", "#bf6a45", "#8d4a2f", "#5b3324"],
+  ["Sage", "#eef0e6", "#8b9a7c", "#a0713f", "#4b5545"],
+  ["Midnight blue", "#eef0f2", "#3e536b", "#b5773f", "#27313d"]
+ ],
+ "parts": [["Main walls", "Smooth exterior emulsion on plaster", "main"], ["Walls under the porch and second panels", "Smooth exterior emulsion on plaster", "second"], ["Feature panels", "Vertical timber-look panel", "accent"], ["Terrace and balcony edge", "Solid masonry parapet", "main"], ["Portal frame", "RCC or masonry, smooth exterior emulsion", "main"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "main"]]
+}
