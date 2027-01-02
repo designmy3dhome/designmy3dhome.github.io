@@ -1,0 +1,35 @@
+{
+ "id": "jaali",
+ "n": "Golden jaali",
+ "d": "Back-lit laser-cut screen the full height of the house",
+ "group": "modern",
+ "main": "paint",
+ "second": "slab",
+ "accent": "paint",
+ "gate": "mixed",
+ "shelter": "second",
+ "fence": 1,
+ "ops": [
+  {"op": "band", "mat": "main", "z": [-8, 8], "o": [-1, 4]},
+  {"op": "soffit", "mat": "wood"},
+  {"op": "parapet", "front": "cut", "side": "low", "balcony": "cut", "rear": "low"},
+  {"op": "clad", "mat": "second", "u": ["m0", "s0-6"], "z": ["G", "R"], "d": 1.6},
+  {"op": "jaali", "u": ["s0", "s1"], "z": ["G+4", "R+42"], "o": 4},
+  {"op": "frame", "mat": "main", "u": ["s0-1.4", "s1+1.4"], "z": ["G", "R+44"], "w": 7, "o": [-8, 6]},
+  {"op": "windows", "mat": "metal", "w": 2, "o": 3, "kind": "frame"},
+  {"op": "plate", "mat": "main", "over": "tower", "t": 7, "o": [8, 10, 12], "led": 1},
+  {"op": "led", "u": ["m0", "s0-8"], "z": ["C-3", "C-2"], "o": 3},
+  {"op": "wash", "u": ["m0", "s0-8"], "z": "C-3", "h": 84},
+  {"op": "jaali", "f": "road", "u": ["D0+(D1-D0)*.58", "D0+(D1-D0)*.66"], "z": ["P", "C"], "o": 2},
+  {"op": "fence", "mat": "trim"}
+ ],
+ "sch": [
+  ["White and gold", "#f6f3ec", "#2f3135", "#c79a4b", "#26282b"],
+  ["Ivory and copper", "#efe5d3", "#4a372c", "#b56a3e", "#3a2a22"],
+  ["Grey and brass", "#d9dad8", "#3b3f44", "#b8944f", "#26292c"],
+  ["White and black", "#f5f5f2", "#8d8f90", "#2a2c2f", "#1b1c1e"],
+  ["Sand and bronze", "#e4d6bd", "#5a4836", "#8a6237", "#3b2d21"],
+  ["Teal and gold", "#eef0ec", "#1f4a4c", "#c79a4b", "#17292b"]
+ ],
+ "parts": [["Main walls", "Smooth exterior emulsion on plaster", "main"], ["Walls under the porch and second panels", "Porcelain or sintered slab 4 × 8 ft, mechanically fixed", "second"], ["Feature panels", "Smooth exterior emulsion on plaster", "accent"], ["Terrace and balcony edge", "Laser-cut aluminium panels", "accent"], ["Cut screens", "Laser-cut 3 mm aluminium, PVDF coated, warm LED strips behind", "trim"], ["Portal frame", "RCC or masonry, smooth exterior emulsion", "main"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"], ["Roof plate over the stair", "RCC or metal frame, exterior emulsion", "main"], ["Light lines", "Recessed aluminium LED profile, 3000 K, outdoor rated", "trim"]]
+}

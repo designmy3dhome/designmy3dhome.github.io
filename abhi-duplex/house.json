@@ -1,0 +1,905 @@
+{
+ "v": 1,
+ "id": "abhi-duplex",
+ "name": "Abhi Duplex Home",
+ "plotText": "20'-0\" × 25'-0\" plot, G+2",
+ "north": "right",
+ "mode": "view",
+ "elevation": "leaf",
+ "plinth": 6,
+ "wall": 54,
+ "plot": [
+  [
+   0,
+   0
+  ],
+  [
+   240,
+   0
+  ],
+  [
+   240,
+   300
+  ],
+  [
+   0,
+   300
+  ]
+ ],
+ "roads": [
+  {
+   "side": "down",
+   "name": "East road"
+  }
+ ],
+ "gates": [
+  {
+   "at": [
+    183,
+    0
+   ],
+   "w": 96
+  }
+ ],
+ "car": {
+  "at": [
+   183,
+   190
+  ],
+  "turn": 0
+ },
+ "ground": [
+  {
+   "r": [
+    126,
+    0,
+    240,
+    72
+   ],
+   "z": 6
+  }
+ ],
+ "stairs": [
+  {
+   "floor": 0,
+   "r": [
+    4.5,
+    4.5,
+    121.5,
+    72
+   ],
+   "start": "right",
+   "turn": "right",
+   "type": "dog",
+   "n": 19,
+   "n1": 9,
+   "landing": 36
+  },
+  {
+   "floor": 1,
+   "r": [
+    159,
+    156,
+    231,
+    291
+   ],
+   "start": "down",
+   "turn": "left",
+   "type": "dog",
+   "n": 17,
+   "n1": 11,
+   "landing": 36,
+   "short": true,
+   "void": [
+    [
+     195,
+     156,
+     231,
+     210
+    ],
+    [
+     159,
+     210,
+     231,
+     291
+    ]
+   ]
+  }
+ ],
+ "floors": [
+  {
+   "id": "g",
+   "name": "Ground floor",
+   "built": [
+    [
+     0,
+     72,
+     240,
+     300
+    ],
+    [
+     0,
+     0,
+     126,
+     72
+    ]
+   ],
+   "open": [
+    {
+     "id": "porch",
+     "n": "Entrance",
+     "roof": true,
+     "r": [
+      [
+       126,
+       0,
+       240,
+       72
+      ]
+     ]
+    }
+   ],
+   "rooms": [
+    {
+     "id": "parking",
+     "n": "Parking",
+     "t": "utility",
+     "s": "19'-3\" × 18'-3\"",
+     "r": [
+      [
+       4.5,
+       76.5,
+       235.5,
+       295.5
+      ]
+     ]
+    },
+    {
+     "id": "stair0",
+     "n": "Stair from parking",
+     "t": "stair",
+     "r": [
+      [
+       4.5,
+       4.5,
+       121.5,
+       72
+      ]
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "k": "arch",
+     "wall": "y",
+     "at": 74.25,
+     "from": 130.5,
+     "to": 231,
+     "head": 114
+    },
+    {
+     "k": "arch",
+     "wall": "x",
+     "at": 123.75,
+     "from": 4.5,
+     "to": 70,
+     "head": 114
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "name": "First floor",
+   "built": [
+    [
+     0,
+     72,
+     240,
+     300
+    ],
+    [
+     0,
+     0,
+     126,
+     72
+    ]
+   ],
+   "open": [
+    {
+     "id": "corr",
+     "n": "Corridor",
+     "r": [
+      [
+       126,
+       0,
+       240,
+       72
+      ]
+     ]
+    }
+   ],
+   "rooms": [
+    {
+     "id": "hall",
+     "n": "Hall",
+     "t": "living",
+     "s": "12'-1½\" × 11'-3\"",
+     "r": [
+      [
+       9,
+       156,
+       154.5,
+       291
+      ],
+      [
+       154.5,
+       156,
+       159,
+       210
+      ],
+      [
+       159,
+       76.5,
+       231,
+       156
+      ],
+      [
+       159,
+       156,
+       195,
+       210
+      ]
+     ],
+     "at": [
+      140,
+      170
+     ],
+     "look": [
+      60,
+      262
+     ]
+    },
+    {
+     "id": "kitchen",
+     "n": "Kitchen",
+     "t": "kitchen",
+     "s": "8'-0\" × 6'-3\"",
+     "r": [
+      [
+       9,
+       76.5,
+       105,
+       151.5
+      ]
+     ]
+    },
+    {
+     "id": "puja",
+     "n": "Puja",
+     "t": "puja",
+     "s": "3'-9\" × 6'-3\"",
+     "r": [
+      [
+       109.5,
+       76.5,
+       154.5,
+       151.5
+      ]
+     ]
+    },
+    {
+     "id": "stair1",
+     "n": "Stair inside",
+     "t": "stair",
+     "r": [
+      [
+       195,
+       156,
+       231,
+       210
+      ],
+      [
+       159,
+       210,
+       231,
+       291
+      ]
+     ]
+    },
+    {
+     "id": "stairb",
+     "n": "Stair at first floor",
+     "t": "stair",
+     "r": [
+      [
+       4.5,
+       4.5,
+       121.5,
+       72
+      ]
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "k": "arch",
+     "wall": "x",
+     "at": 123.75,
+     "from": 4.5,
+     "to": 70,
+     "head": 100
+    },
+    {
+     "k": "main",
+     "wall": "y",
+     "at": 74.25,
+     "from": 180,
+     "to": 222
+    },
+    {
+     "k": "window",
+     "wall": "y",
+     "at": 74.25,
+     "from": 42,
+     "to": 90
+    },
+    {
+     "k": "arch",
+     "wall": "y",
+     "at": 153.75,
+     "from": 69,
+     "to": 105
+    },
+    {
+     "k": "puja",
+     "wall": "y",
+     "at": 153.75,
+     "from": 117,
+     "to": 147
+    }
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Second floor",
+   "built": [
+    [
+     0,
+     -30,
+     159,
+     300
+    ],
+    [
+     159,
+     30,
+     240,
+     300
+    ]
+   ],
+   "open": [
+    {
+     "id": "balc",
+     "n": "Balcony",
+     "r": [
+      [
+       159,
+       -30,
+       240,
+       30
+      ]
+     ]
+    }
+   ],
+   "rooms": [
+    {
+     "id": "lounge",
+     "n": "Lounge",
+     "t": "passage",
+     "s": "6'-0\" × 10'-1½\"",
+     "r": [
+      [
+       159,
+       34.5,
+       231,
+       156
+      ],
+      [
+       159,
+       156,
+       195,
+       210
+      ]
+     ]
+    },
+    {
+     "id": "mbed",
+     "n": "Master bedroom",
+     "t": "bed",
+     "s": "12'-1½\" × 11'-3\"",
+     "r": [
+      [
+       9,
+       156,
+       154.5,
+       291
+      ]
+     ]
+    },
+    {
+     "id": "mbath",
+     "n": "Master toilet",
+     "t": "bath",
+     "s": "6'-1½\" × 4'-0\"",
+     "r": [
+      [
+       4.5,
+       103.5,
+       78,
+       151.5
+      ]
+     ]
+    },
+    {
+     "id": "cbath",
+     "n": "Children toilet",
+     "t": "bath",
+     "s": "6'-0\" × 4'-0\"",
+     "r": [
+      [
+       82.5,
+       103.5,
+       154.5,
+       151.5
+      ]
+     ]
+    },
+    {
+     "id": "cbed",
+     "n": "Children bedroom",
+     "t": "bed",
+     "s": "12'-1½\" × 10'-0\"",
+     "r": [
+      [
+       9,
+       -21,
+       154.5,
+       99
+      ]
+     ]
+    },
+    {
+     "id": "stair2",
+     "n": "Stair head",
+     "t": "stair",
+     "r": [
+      [
+       195,
+       156,
+       231,
+       210
+      ],
+      [
+       159,
+       210,
+       231,
+       291
+      ]
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "k": "door",
+     "wall": "x",
+     "at": 156.75,
+     "from": 157,
+     "to": 189
+    },
+    {
+     "k": "bath",
+     "wall": "y",
+     "at": 153.75,
+     "from": 49,
+     "to": 77
+    },
+    {
+     "k": "bath",
+     "wall": "y",
+     "at": 101.25,
+     "from": 126,
+     "to": 154
+    },
+    {
+     "k": "door",
+     "wall": "x",
+     "at": 156.75,
+     "from": 37,
+     "to": 69
+    },
+    {
+     "k": "door",
+     "wall": "y",
+     "at": 32.25,
+     "from": 187,
+     "to": 221
+    },
+    {
+     "k": "window",
+     "wall": "y",
+     "at": -25.5,
+     "from": 72,
+     "to": 120
+    }
+   ]
+  }
+ ],
+ "bare": [
+  "parking"
+ ],
+ "notes": [
+  "The plan shows a gate of about 4'-9\". The model has an 8'-0\" gate, as in the chosen elevation, so that a car can enter.",
+  "The inner stair has winding steps on the plan. The model shows a flat landing there.",
+  "The plan has no stair to the terrace.",
+  "The plan shows no window in the hall, the master bedroom or the toilets. Light and air to be confirmed.",
+  "Heights are not on the plan: 10 ft clear on every floor."
+ ],
+ "furniture": [
+  {
+   "room": "hall",
+   "it": "rug",
+   "c": [
+    86,
+    222
+   ],
+   "face": "down",
+   "w": 78,
+   "d": 70
+  },
+  {
+   "room": "hall",
+   "it": "sofa",
+   "c": [
+    28,
+    222
+   ],
+   "face": "right",
+   "w": 84,
+   "d": 34,
+   "name": "Sofa"
+  },
+  {
+   "room": "hall",
+   "it": "sofa",
+   "c": [
+    86,
+    271
+   ],
+   "face": "down",
+   "w": 72,
+   "d": 34,
+   "name": "Sofa"
+  },
+  {
+   "room": "hall",
+   "it": "tv",
+   "c": [
+    145,
+    252
+   ],
+   "face": "left",
+   "w": 76,
+   "d": 17.6
+  },
+  {
+   "room": "hall",
+   "it": "coffee",
+   "c": [
+    86,
+    222
+   ],
+   "face": "right",
+   "w": 40,
+   "d": 20
+  },
+  {
+   "room": "hall",
+   "it": "sidetable",
+   "c": [
+    24,
+    168
+   ],
+   "face": "up",
+   "w": 16,
+   "d": 16
+  },
+  {
+   "room": "hall",
+   "it": "plant",
+   "c": [
+    20,
+    281
+   ],
+   "face": "down",
+   "w": 18,
+   "d": 18
+  },
+  {
+   "room": "hall",
+   "it": "picture",
+   "c": [
+    9.6,
+    190
+   ],
+   "face": "right",
+   "w": 22,
+   "d": 1.2,
+   "i": 0
+  },
+  {
+   "room": "kitchen",
+   "it": "counter",
+   "c": [
+    57,
+    88.5
+   ],
+   "face": "up",
+   "w": 96,
+   "d": 24,
+   "sink": 18,
+   "hob": 54
+  },
+  {
+   "room": "kitchen",
+   "it": "counter",
+   "c": [
+    21,
+    126
+   ],
+   "face": "right",
+   "w": 51,
+   "d": 24
+  },
+  {
+   "room": "kitchen",
+   "it": "uppers",
+   "c": [
+    15.25,
+    126
+   ],
+   "face": "right",
+   "w": 51,
+   "d": 12.5
+  },
+  {
+   "room": "puja",
+   "it": "altar",
+   "c": [
+    132,
+    86
+   ],
+   "face": "up",
+   "w": 40,
+   "d": 18
+  },
+  {
+   "room": "lounge",
+   "it": "plant",
+   "c": [
+    221,
+    92
+   ],
+   "face": "up",
+   "w": 18,
+   "d": 18
+  },
+  {
+   "room": "lounge",
+   "it": "picture",
+   "c": [
+    230.4,
+    90
+   ],
+   "face": "left",
+   "w": 22,
+   "d": 1.2,
+   "i": 2
+  },
+  {
+   "room": "mbed",
+   "it": "bed",
+   "c": [
+    91,
+    251
+   ],
+   "face": "down",
+   "w": 72,
+   "d": 80
+  },
+  {
+   "room": "mbed",
+   "it": "bedside",
+   "c": [
+    46,
+    282.5
+   ],
+   "face": "down",
+   "w": 17,
+   "d": 17
+  },
+  {
+   "room": "mbed",
+   "it": "bedside",
+   "c": [
+    136,
+    282.5
+   ],
+   "face": "down",
+   "w": 17,
+   "d": 17
+  },
+  {
+   "room": "mbed",
+   "it": "wardrobe",
+   "c": [
+    21,
+    248
+   ],
+   "face": "right",
+   "w": 86,
+   "d": 24
+  },
+  {
+   "room": "mbed",
+   "it": "desk",
+   "c": [
+    20,
+    181
+   ],
+   "face": "right",
+   "w": 46,
+   "d": 22
+  },
+  {
+   "room": "mbed",
+   "it": "deskchair",
+   "c": [
+    43,
+    181
+   ],
+   "face": "left",
+   "w": 20,
+   "d": 20
+  },
+  {
+   "room": "mbed",
+   "it": "picture",
+   "c": [
+    104,
+    156.6
+   ],
+   "face": "up",
+   "w": 22,
+   "d": 1.2,
+   "i": 4
+  },
+  {
+   "room": "cbed",
+   "it": "bed",
+   "c": [
+    88,
+    59
+   ],
+   "face": "down",
+   "w": 72,
+   "d": 80
+  },
+  {
+   "room": "cbed",
+   "it": "bedside",
+   "c": [
+    43,
+    90
+   ],
+   "face": "down",
+   "w": 16,
+   "d": 17
+  },
+  {
+   "room": "cbed",
+   "it": "wardrobe",
+   "c": [
+    21,
+    62
+   ],
+   "face": "right",
+   "w": 72,
+   "d": 24
+  },
+  {
+   "room": "cbed",
+   "it": "desk",
+   "c": [
+    20,
+    3
+   ],
+   "face": "right",
+   "w": 46,
+   "d": 22
+  },
+  {
+   "room": "cbed",
+   "it": "deskchair",
+   "c": [
+    43,
+    3
+   ],
+   "face": "left",
+   "w": 20,
+   "d": 20
+  },
+  {
+   "room": "cbed",
+   "it": "picture",
+   "c": [
+    153.9,
+    16
+   ],
+   "face": "left",
+   "w": 22,
+   "d": 1.2,
+   "i": 1
+  }
+ ],
+ "finishes": {
+  "hall.north": {
+   "f": "flute",
+   "c": "#9a6a45"
+  },
+  "hall.south": {
+   "f": "paint",
+   "c": "#e8c39a"
+  },
+  "mbed.west": {
+   "f": "panel",
+   "c": "#4f7a74"
+  },
+  "cbed.west": {
+   "f": "panel",
+   "c": "#5b86ad"
+  },
+  "lounge.north": {
+   "f": "paint",
+   "c": "#efd3ad"
+  },
+  "puja.east": {
+   "f": "marblew",
+   "c": "#ffffff"
+  },
+  "parking.west": {
+   "f": "paint",
+   "c": "#d9b48a"
+  }
+ },
+ "colours": {
+  "sofa": "#2f6a6e",
+  "bed": "#c8774f",
+  "curtain": "#ead7b8",
+  "rug": "#d9a05b",
+  "kitchen": "#2f6f62",
+  "wardrobe": "#dcc6a2",
+  "car": "#b33a2e"
+ },
+ "elevations": [
+  "leaf",
+  "portal",
+  "curve",
+  "jaali",
+  "green",
+  "perg",
+  "conc"
+ ],
+ "hide": [
+  "stairb",
+  "stair2"
+ ]
+}

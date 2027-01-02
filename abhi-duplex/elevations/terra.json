@@ -1,0 +1,35 @@
+{
+ "id": "terra",
+ "n": "Terracotta screen",
+ "d": "Slender terracotta tubes across a white shell",
+ "group": "modern",
+ "main": "paint",
+ "second": "plaster",
+ "accent": "paint",
+ "gate": "sheet",
+ "shelter": "second",
+ "ops": [
+  {"op": "band", "mat": "main", "z": [-8, 8], "o": [-1, 4]},
+  {"op": "soffit", "mat": "white"},
+  {"op": "parapet", "front": "low", "side": "low"},
+  {"op": "clad", "mat": "trim", "u": ["m0+12", "m1-12"], "z": ["G+4", "R+34"], "d": 0.7},
+  {"op": "fins", "mat": "accent", "u": ["m0+13", "m1-13"], "z": ["G+6", "R+34"], "step": 5, "w": 2.1, "o": [2.2, 4.3]},
+  {"op": "box", "mat": "metal", "u": ["m0+12", "m1-12"], "z": ["C0-6", "C0-4"], "o": [1, 2.2]},
+  {"op": "box", "mat": "metal", "u": ["m0+12", "m1-12"], "z": ["G+60", "G+62"], "o": [1, 2.2]},
+  {"op": "frame", "mat": "main", "u": ["m0+12", "m1-12"], "z": ["G", "R+36"], "w": 12, "o": [-8, 6]},
+  {"op": "led", "u": ["m0+12", "m1-12"], "z": ["G+2", "G+3.6"], "o": 2},
+  {"op": "wash", "u": ["m0+12", "m1-12"], "z": "G+4", "h": 96, "dir": "up", "o": 1.4},
+  {"op": "wash", "u": ["m0+12", "m1-12"], "z": "C", "h": 90, "o": 1.4},
+  {"op": "fins", "f": "road", "mat": "accent", "u": ["D0+(D1-D0)*.58", "D0+(D1-D0)*.66"], "z": ["P", "C"], "step": 5, "w": 2.1, "o": [1, 3]},
+  {"op": "fence", "mat": "trim"}
+ ],
+ "sch": [
+  ["White and terracotta", "#f6f3ed", "#e2d3c1", "#b5603c", "#3a3029"],
+  ["Cream and clay", "#f0e5d0", "#dcc6a6", "#a24e30", "#4a382c"],
+  ["Grey and brick", "#dcdcd9", "#bdbcb7", "#a5482f", "#2c2d2f"],
+  ["White and ochre", "#f5f2e9", "#e4d6b5", "#c08a3e", "#4b3a25"],
+  ["White and black", "#f5f4f1", "#d2d0ca", "#3a3a3b", "#1d1e1f"],
+  ["Sage and terracotta", "#e6e8dc", "#c5ccb4", "#b0623f", "#3c4034"]
+ ],
+ "parts": [["Main walls", "Smooth exterior emulsion on plaster", "main"], ["Walls under the porch and second panels", "Textured exterior plaster with emulsion", "second"], ["Feature panels", "Smooth exterior emulsion on plaster", "accent"], ["Terrace and balcony edge", "Low solid parapet with a thin cap", "main"], ["Blades", "Aluminium or WPC sections on a hidden frame", "accent"], ["Portal frame", "RCC or masonry, smooth exterior emulsion", "main"], ["Light lines", "Recessed aluminium LED profile, 3000 K, outdoor rated", "trim"]]
+}

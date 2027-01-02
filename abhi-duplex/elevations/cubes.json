@@ -1,0 +1,38 @@
+{
+ "id": "cubes",
+ "n": "Stacked cubes",
+ "d": "Offset framed boxes in white, marble and black",
+ "group": "modern",
+ "main": "paint",
+ "second": "slab",
+ "accent": "hwood",
+ "gate": "mixed",
+ "shelter": "second",
+ "fence": 1,
+ "ops": [
+  {"op": "band", "mat": "trim", "z": [-10, 10], "o": [-1, 6]},
+  {"op": "soffit", "mat": "accent"},
+  {"op": "parapet", "front": "fless", "side": "low", "balcony": "fless"},
+  {"op": "clad", "mat": "second", "u": ["m0", "m0+(m1-m0)*.42"], "z": ["G", "C0"], "d": 3},
+  {"op": "clad", "mat": "accent", "u": ["s0", "s1"], "z": ["G", "C0"], "d": 2.2},
+  {"op": "frame", "mat": "main", "floors": [2, 3], "u": ["m0+(m1-m0)*.3", "m1-4"], "z": ["Z1+8", "R+30"], "w": 9, "o": [-6, 8], "sill": 1},
+  {"op": "clad", "mat": "accent", "floors": [2, 3], "u": ["m0+(m1-m0)*.3", "m1-4"], "z": ["Z1+8", "R"], "d": 1.6},
+  {"op": "frame", "mat": "main", "tower": 1, "floors": [1], "u": ["t0-4", "t1+4"], "z": ["R+10", "H"], "w": 9, "o": [-6, 7], "sill": 1},
+  {"op": "clad", "mat": "accent", "tower": 1, "u": ["t0", "t1"], "z": ["R+10", "H"], "d": 1.8},
+  {"op": "windows", "mat": "metal", "w": 2, "o": 3.6, "kind": "frame"},
+  {"op": "screens", "mat": "metal", "dir": "h", "step": 5.6, "w": 1.2, "o": [0.6, 2], "level": 0, "vents": false},
+  {"op": "wash", "u": ["m0", "m1"], "z": "C0", "h": 96},
+  {"op": "wash", "u": ["s0", "s1"], "z": "G", "h": 80, "dir": "up"},
+  {"op": "clad", "f": "road", "mat": "second", "u": ["D0+(D1-D0)*.58", "D0+(D1-D0)*.66"], "z": ["P", "C"], "d": 1.8},
+  {"op": "fence", "mat": "trim"}
+ ],
+ "sch": [
+  ["White, black and teak", "#f5f4f0", "#2d2f33", "#96603a", "#1e2022"],
+  ["White, grey and oak", "#f3f3f1", "#8a8f93", "#b28450", "#3a3d40"],
+  ["Ivory and brown", "#efe6d6", "#5b4637", "#8b5a35", "#2e241d"],
+  ["White and navy", "#f3f4f4", "#26384c", "#9c6a40", "#182430"],
+  ["Beige and charcoal", "#dfd2bd", "#43464a", "#8d5c37", "#222427"],
+  ["White and wine", "#f5f2ee", "#5a2a30", "#8c5a3a", "#2a1b1d"]
+ ],
+ "parts": [["Main walls", "Smooth exterior emulsion on plaster", "main"], ["Walls under the porch and second panels", "Porcelain or sintered slab 4 × 8 ft, mechanically fixed", "second"], ["Feature panels", "Timber-look WPC or aluminium boards, laid level", "accent"], ["Terrace and balcony edge", "Frameless 12 mm toughened glass in a base channel", "trim"], ["Portal frame", "RCC or masonry, smooth exterior emulsion", "main"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"], ["Blades in front of the windows", "Powder-coated aluminium sections, openable for cleaning", "trim"]]
+}

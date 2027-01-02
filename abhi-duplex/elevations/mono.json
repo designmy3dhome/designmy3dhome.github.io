@@ -1,0 +1,37 @@
+{
+ "id": "mono",
+ "n": "Dark monolith",
+ "d": "Charcoal mass cut by thin white plates and one glowing slot",
+ "group": "modern",
+ "main": "plaster",
+ "second": "slab",
+ "accent": "slab",
+ "gate": "bars",
+ "shelter": "second",
+ "ops": [
+  {"op": "band", "mat": "trim", "z": [-5, 0.8], "o": [-1, 10]},
+  {"op": "band", "mat": "trim", "level": "H", "z": [0, 5], "o": [-1, 16]},
+  {"op": "soffit", "mat": "wood"},
+  {"op": "parapet", "front": "low", "side": "low", "balcony": "rods", "rear": "low"},
+  {"op": "clad", "mat": "accent", "u": ["s0", "s1"], "z": ["G", "C"], "d": 1.8},
+  {"op": "clad", "mat": "main", "u": ["m0", "m0+(s0-m0)*.42"], "z": ["G", "R+42"], "d": 3},
+  {"op": "box", "mat": "metal", "u": ["m0+(s0-m0)*.42", "m0+(s0-m0)*.42+1.6"], "z": ["G", "R"], "o": [0, 3.2]},
+  {"op": "led", "u": ["m0+(s0-m0)*.42+1.6", "m0+(s0-m0)*.42+5"], "z": ["G", "R"], "o": 1.2},
+  {"op": "box", "mat": "metal", "u": ["m0+(s0-m0)*.42+5", "m0+(s0-m0)*.42+6.6"], "z": ["G", "R"], "o": [0, 3.2]},
+  {"op": "screens", "mat": "trim", "dir": "h", "step": 5, "w": 1.4, "o": [1.6, 3.4], "vents": false},
+  {"op": "windows", "mat": "trim", "w": 2.4, "o": 4, "kind": "frame"},
+  {"op": "wash", "u": ["s0", "s1"], "z": "G", "h": 70, "dir": "up"},
+  {"op": "wash", "u": ["m0", "m1"], "z": "C", "h": 60},
+  {"op": "clad", "f": "road", "mat": "accent", "u": ["D0+(D1-D0)*.46", "D0+(D1-D0)*.64"], "z": ["P", "C"], "d": 1.8},
+  {"op": "fence", "mat": "trim"}
+ ],
+ "sch": [
+  ["Charcoal and white", "#4b4e52", "#d9d8d4", "#2c2e31", "#f4f3ef"],
+  ["Espresso and cream", "#54463c", "#d8ccb8", "#332923", "#f1e9da"],
+  ["Slate blue", "#4a5661", "#cfd5d8", "#2b343c", "#f2f4f4"],
+  ["Olive black", "#4d5046", "#d6d5c8", "#2d3029", "#f0efe6"],
+  ["Mocha", "#7d6a5a", "#e0d4c3", "#46382e", "#f5efe5"],
+  ["Silver", "#8f9395", "#e6e6e3", "#3b3e41", "#ffffff"]
+ ],
+ "parts": [["Main walls", "Textured exterior plaster with emulsion", "main"], ["Walls under the porch and second panels", "Porcelain or sintered slab 4 × 8 ft, mechanically fixed", "second"], ["Feature panels", "Porcelain or sintered slab 4 × 8 ft, mechanically fixed", "accent"], ["Terrace and balcony edge", "Low solid parapet with a thin cap", "main"], ["Light lines", "Recessed aluminium LED profile, 3000 K, outdoor rated", "trim"], ["Blades in front of the windows", "Powder-coated aluminium sections, openable for cleaning", "trim"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"]]
+}

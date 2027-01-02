@@ -1,0 +1,37 @@
+{
+ "id": "green",
+ "n": "Green terrace",
+ "d": "Living wall, planter edges, raw concrete and timber",
+ "group": "modern",
+ "main": "board",
+ "second": "hwood",
+ "accent": "hwood",
+ "gate": "slats",
+ "shelter": "second",
+ "ops": [
+  {"op": "band", "mat": "main", "z": [-8, 6], "o": [-1, 3]},
+  {"op": "soffit", "mat": "wood"},
+  {"op": "parapet", "front": "low", "side": "low", "balcony": "glass", "rear": "low"},
+  {"op": "planter", "level": "R", "mat": "main"},
+  {"op": "clad", "mat": "accent", "tower": 1, "u": ["t0", "t1"], "z": ["R+8", "H"], "d": 1.8},
+  {"op": "clad", "mat": "accent", "noTower": 1, "floors": [2, 3], "u": ["m0", "s0"], "z": ["Z1", "C"], "d": 1.8},
+  {"op": "green", "u": ["s0", "s1"], "z": ["G+4", "R+40"]},
+  {"op": "screens", "mat": "accent", "dir": "h", "step": 5.4, "w": 3.2, "o": [0.4, 2.4], "vents": false, "level": 0},
+  {"op": "windows", "mat": "metal", "w": 2, "o": 3, "kind": "frame"},
+  {"op": "plate", "mat": "main", "over": "tower", "t": 7, "o": [8, 14, 16], "led": 1},
+  {"op": "led", "u": ["s0-3", "s0-2"], "z": ["G", "R"], "o": 3},
+  {"op": "wash", "u": ["m0", "s0"], "z": "C", "h": 80},
+  {"op": "wash", "u": ["m0", "s0"], "z": "G", "h": 80, "dir": "up"},
+  {"op": "clad", "f": "road", "mat": "accent", "u": ["D0+(D1-D0)*.58", "D0+(D1-D0)*.66"], "z": ["P", "C"], "d": 1.8},
+  {"op": "fence", "mat": "trim"}
+ ],
+ "sch": [
+  ["Concrete and teak", "#c4c3bf", "#9c6a3e", "#8a5a34", "#3a3c3e"],
+  ["White and oak", "#ecebe6", "#bd9160", "#ab7e4c", "#4a4d4f"],
+  ["Sand and walnut", "#d9cbb2", "#74492d", "#653e26", "#3b3128"],
+  ["Dark concrete", "#85878a", "#a87443", "#94622f", "#232527"],
+  ["Warm white", "#efe8da", "#a87a4c", "#8d6238", "#51463a"],
+  ["Clay", "#cda78b", "#7a4a2e", "#6a3e26", "#3f2f26"]
+ ],
+ "parts": [["Main walls", "Board-marked concrete or micro-concrete finish", "main"], ["Walls under the porch and second panels", "Timber-look WPC or aluminium boards, laid level", "second"], ["Feature panels", "Timber-look WPC or aluminium boards, laid level", "accent"], ["Terrace and balcony edge", "Low solid parapet with a thin cap", "main"], ["Planter on the terrace edge", "RCC or FRP trough, waterproofed, with overflow", "main"], ["Planted wall", "Modular pockets with drip line, drain and waterproofed backing", "trim"], ["Blades in front of the windows", "Powder-coated aluminium sections, openable for cleaning", "accent"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"], ["Roof plate over the stair", "RCC or metal frame, exterior emulsion", "main"]]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "curve",
+ "n": "Curved wave",
+ "d": "Rounded porch corner, rounded stair tower and soft fluting",
+ "group": "modern",
+ "main": "paint",
+ "second": "paint",
+ "accent": "flute",
+ "gate": "bars",
+ "shelter": "second",
+ "fence": 0,
+ "ops": [
+  {"op": "band", "mat": "main", "z": [-8, 10], "o": [-1, 8]},
+  {"op": "band", "mat": "trim", "z": [-1, 2], "o": [7, 10]},
+  {"op": "soffit", "mat": "wood"},
+  {"op": "parapet", "front": "solid", "side": "solid", "balcony": "solid"},
+  {"op": "fins", "mat": "accent", "u": ["s0", "s1"], "z": ["G", "C-1"], "step": 5.2, "w": 3.6, "o": [0, 3]},
+  {"op": "fins", "mat": "accent", "tower": 1, "u": ["t0", "t1"], "z": ["R+8", "H"], "step": 5.2, "w": 3.6, "o": [0, 2.6]},
+  {"op": "clad", "mat": "second", "u": ["m0", "s0"], "z": ["G", "Z1-14"], "d": 1.2},
+  {"op": "windows", "mat": "trim", "w": 2.6, "o": 4, "kind": "frame"},
+  {"op": "plate", "mat": "main", "over": "tower", "t": 8, "o": [9, 9, 8]},
+  {"op": "plate", "mat": "trim", "over": "tower", "z": "H+3", "t": 2, "o": [11, 11, 10]},
+  {"op": "wash", "u": ["m0", "m1"], "z": "C", "h": 74},
+  {"op": "wash", "u": ["s0", "s1"], "z": "G", "h": 80, "dir": "up"},
+  {"op": "clad", "f": "road", "mat": "secondPaint", "u": ["D0+(D1-D0)*.58", "D0+(D1-D0)*.66"], "z": ["P", "C"], "d": 1.6},
+  {"op": "fence", "mat": "trim"}
+ ],
+ "sch": [
+  ["Milk and honey", "#f6f2e9", "#d9c3a0", "#b98a58", "#8a6a48"],
+  ["White and clay", "#f5f3ee", "#d8a88c", "#b8714e", "#7a4a35"],
+  ["Shell and sage", "#efece2", "#b8c1a6", "#8b9a78", "#59634c"],
+  ["Mist and grey", "#eef0f0", "#bfc6c9", "#8f989c", "#4f565a"],
+  ["Butter and oak", "#f3e8cd", "#d8bd8a", "#a97a45", "#6b4c2d"],
+  ["Blush", "#f4e9e2", "#ddb9ab", "#b98575", "#6e4a40"]
+ ],
+ "parts": [["Main walls", "Smooth exterior emulsion on plaster", "main"], ["Walls under the porch and second panels", "Smooth exterior emulsion on plaster", "second"], ["Feature panels", "Fluted WPC, GRC or aluminium panel", "accent"], ["Terrace and balcony edge", "Solid masonry parapet", "main"], ["Blades", "Aluminium or WPC sections on a hidden frame", "accent"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "trim"], ["Roof plate over the stair", "RCC or metal frame, exterior emulsion", "main"]]
+}

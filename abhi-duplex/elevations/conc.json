@@ -1,0 +1,34 @@
+{
+ "id": "conc",
+ "n": "Concrete and corten",
+ "d": "Board-marked concrete, a weathered steel box and corner glass",
+ "group": "modern",
+ "main": "board",
+ "second": "paint",
+ "accent": "corten",
+ "gate": "sheet",
+ "shelter": "second",
+ "ops": [
+  {"op": "band", "mat": "main", "z": [-8, 4], "o": [-1, 2]},
+  {"op": "soffit", "mat": "wood"},
+  {"op": "parapet", "front": "rods", "side": "low", "balcony": "rods", "rear": "low"},
+  {"op": "windows", "mat": "accent", "w": 14, "o": 7, "kind": "frame", "vents": false},
+  {"op": "clad", "mat": "accent", "u": ["s0", "s1"], "z": ["Z1-14", "R+42"], "d": 3},
+  {"op": "slot", "tower": 1, "u": ["t1-(t1-t0)*.45", "t1"], "z": ["R+10", "H-8"], "n": 3},
+  {"op": "plate", "mat": "main", "over": "tower", "t": 7, "o": [6, 16, 18], "led": 1},
+  {"op": "wash", "u": ["m0", "m1"], "z": "C", "h": 90},
+  {"op": "led", "u": ["s0", "s1"], "z": ["Z1-15.4", "Z1-14.4"], "o": 3},
+  {"op": "wash", "u": ["s0", "s1"], "z": "Z1-15", "h": 80},
+  {"op": "clad", "f": "road", "mat": "accent", "u": ["D0+(D1-D0)*.58", "D0+(D1-D0)*.66"], "z": ["P", "C"], "d": 2},
+  {"op": "fence", "mat": "trim"}
+ ],
+ "sch": [
+  ["Raw and rust", "#bfbeb9", "#e6e3dc", "#a9542b", "#232527"],
+  ["Dark and rust", "#75787a", "#d5d3cd", "#b35f33", "#191b1c"],
+  ["Warm and brown", "#cfc4b3", "#eee6d8", "#7a4327", "#2e2722"],
+  ["White and rust", "#eceae5", "#c9c5bc", "#a5502a", "#2b2d2f"],
+  ["Grey and black", "#a9abab", "#dfdfdc", "#3a3c3f", "#151617"],
+  ["Sand and copper", "#d6c3a3", "#efe5d2", "#b46f42", "#3b2e24"]
+ ],
+ "parts": [["Main walls", "Board-marked concrete or micro-concrete finish", "main"], ["Walls under the porch and second panels", "Smooth exterior emulsion on plaster", "second"], ["Feature panels", "Weathering steel, or steel-look aluminium to avoid rust stains", "accent"], ["Terrace and balcony edge", "Steel rods at 4 in centres", "trim"], ["Frames and hoods at the windows", "Plaster band or powder-coated aluminium", "accent"], ["Roof plate over the stair", "RCC or metal frame, exterior emulsion", "main"], ["Light lines", "Recessed aluminium LED profile, 3000 K, outdoor rated", "trim"]]
+}
